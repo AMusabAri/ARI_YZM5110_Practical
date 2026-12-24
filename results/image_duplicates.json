@@ -1,0 +1,47 @@
+{
+  "images": 18082,
+  "unreadable": 0,
+  "nearly_flat": 5,
+  "max_distance": 8,
+  "exact_groups_anywhere": 181,
+  "exact_groups_with_conflicting_image_labels": 15,
+  "test_images_sharing_a_file": 24,
+  "train_vs_dev_test": {
+    "exact": 153,
+    "excluded": 604,
+    "by_distance": {
+      "0": 340,
+      "1": 0,
+      "2": 90,
+      "3": 0,
+      "4": 52,
+      "5": 0,
+      "6": 57,
+      "7": 0,
+      "8": 65,
+      "9": 0,
+      "10": 91,
+      "11": 0,
+      "12": 307
+    }
+  },
+  "dev_vs_test": {
+    "exact": 21,
+    "excluded": 72,
+    "by_distance": {
+      "0": 38,
+      "1": 0,
+      "2": 7,
+      "3": 0,
+      "4": 6,
+      "5": 0,
+      "6": 9,
+      "7": 0,
+      "8": 12,
+      "9": 0,
+      "10": 15,
+      "11": 0,
+      "12": 26
+    }
+  }
+}

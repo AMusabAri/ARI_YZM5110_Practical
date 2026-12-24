@@ -1,0 +1,323 @@
+{
+  "splits_used": [
+    "train",
+    "dev"
+  ],
+  "events": {
+    "california_wildfires": {
+      "source_posts": 11939,
+      "posts": 1255,
+      "C": 0.1,
+      "tau": 0.5,
+      "accuracy": 0.6494,
+      "macro_f1": 0.4956,
+      "methods": {
+        "D1": {
+          "error_20_budget": 0.2998,
+          "deferral_rate_fixed_threshold": 0.3283,
+          "automatic_error_fixed_threshold": 0.2681
+        },
+        "D4": {
+          "error_20_budget": 0.2948,
+          "deferral_rate_fixed_threshold": 0.3506,
+          "automatic_error_fixed_threshold": 0.2724
+        },
+        "D5": {
+          "error_20_budget": 0.2689,
+          "deferral_rate_fixed_threshold": 0.3163,
+          "automatic_error_fixed_threshold": 0.2331
+        },
+        "D6_only_R_states": {
+          "error_20_budget": 0.2719,
+          "deferral_rate_fixed_threshold": 0.3131,
+          "automatic_error_fixed_threshold": 0.232
+        }
+      },
+      "dev_posts": 202,
+      "dev_accuracy_unseen": 0.7228,
+      "dev_accuracy_seen": 0.7673,
+      "seconds": 407
+    },
+    "hurricane_harvey": {
+      "source_posts": 9810,
+      "posts": 3734,
+      "C": 0.1,
+      "tau": 0.5,
+      "accuracy": 0.7394,
+      "macro_f1": 0.5886,
+      "methods": {
+        "D1": {
+          "error_20_budget": 0.1892,
+          "deferral_rate_fixed_threshold": 0.1741,
+          "automatic_error_fixed_threshold": 0.1981
+        },
+        "D4": {
+          "error_20_budget": 0.1925,
+          "deferral_rate_fixed_threshold": 0.1891,
+          "automatic_error_fixed_threshold": 0.1968
+        },
+        "D5": {
+          "error_20_budget": 0.1764,
+          "deferral_rate_fixed_threshold": 0.1762,
+          "automatic_error_fixed_threshold": 0.1856
+        },
+        "D6_only_R_states": {
+          "error_20_budget": 0.1794,
+          "deferral_rate_fixed_threshold": 0.1794,
+          "automatic_error_fixed_threshold": 0.1883
+        }
+      },
+      "dev_posts": 566,
+      "dev_accuracy_unseen": 0.7456,
+      "dev_accuracy_seen": 0.7668,
+      "seconds": 339
+    },
+    "hurricane_irma": {
+      "source_posts": 9703,
+      "posts": 3797,
+      "C": 0.1,
+      "tau": 0.5,
+      "accuracy": 0.6797,
+      "macro_f1": 0.5728,
+      "methods": {
+        "D1": {
+          "error_20_budget": 0.2643,
+          "deferral_rate_fixed_threshold": 0.2513,
+          "automatic_error_fixed_threshold": 0.2515
+        },
+        "D4": {
+          "error_20_budget": 0.2587,
+          "deferral_rate_fixed_threshold": 0.2592,
+          "automatic_error_fixed_threshold": 0.246
+        },
+        "D5": {
+          "error_20_budget": 0.2567,
+          "deferral_rate_fixed_threshold": 0.2397,
+          "automatic_error_fixed_threshold": 0.2435
+        },
+        "D6_only_R_states": {
+          "error_20_budget": 0.2591,
+          "deferral_rate_fixed_threshold": 0.2457,
+          "automatic_error_fixed_threshold": 0.2441
+        }
+      },
+      "dev_posts": 519,
+      "dev_accuracy_unseen": 0.7303,
+      "dev_accuracy_seen": 0.7418,
+      "seconds": 350
+    },
+    "hurricane_maria": {
+      "source_posts": 9688,
+      "posts": 3847,
+      "C": 0.1,
+      "tau": 0.5,
+      "accuracy": 0.6551,
+      "macro_f1": 0.5444,
+      "methods": {
+        "D1": {
+          "error_20_budget": 0.2891,
+          "deferral_rate_fixed_threshold": 0.2178,
+          "automatic_error_fixed_threshold": 0.2835
+        },
+        "D4": {
+          "error_20_budget": 0.2911,
+          "deferral_rate_fixed_threshold": 0.2126,
+          "automatic_error_fixed_threshold": 0.2899
+        },
+        "D5": {
+          "error_20_budget": 0.2875,
+          "deferral_rate_fixed_threshold": 0.2228,
+          "automatic_error_fixed_threshold": 0.2806
+        },
+        "D6_only_R_states": {
+          "error_20_budget": 0.2859,
+          "deferral_rate_fixed_threshold": 0.2168,
+          "automatic_error_fixed_threshold": 0.2834
+        }
+      },
+      "dev_posts": 538,
+      "dev_accuracy_unseen": 0.645,
+      "dev_accuracy_seen": 0.6524,
+      "seconds": 367
+    },
+    "iraq_iran_earthquake": {
+      "source_posts": 12585,
+      "posts": 479,
+      "C": 0.1,
+      "tau": 0.5,
+      "accuracy": 0.7244,
+      "macro_f1": 0.4549,
+      "methods": {
+        "D1": {
+          "error_20_budget": 0.1749,
+          "deferral_rate_fixed_threshold": 0.2192,
+          "automatic_error_fixed_threshold": 0.1711
+        },
+        "D4": {
+          "error_20_budget": 0.188,
+          "deferral_rate_fixed_threshold": 0.2296,
+          "automatic_error_fixed_threshold": 0.1762
+        },
+        "D5": {
+          "error_20_budget": 0.1775,
+          "deferral_rate_fixed_threshold": 0.2401,
+          "automatic_error_fixed_threshold": 0.1511
+        },
+        "D6_only_R_states": {
+          "error_20_budget": 0.1749,
+          "deferral_rate_fixed_threshold": 0.215,
+          "automatic_error_fixed_threshold": 0.1676
+        }
+      },
+      "dev_posts": 63,
+      "dev_accuracy_unseen": 0.6667,
+      "dev_accuracy_seen": 0.6984,
+      "seconds": 511
+    },
+    "mexico_earthquake": {
+      "source_posts": 11996,
+      "posts": 1166,
+      "C": 0.1,
+      "tau": 0.5,
+      "accuracy": 0.7264,
+      "macro_f1": 0.5775,
+      "methods": {
+        "D1": {
+          "error_20_budget": 0.2154,
+          "deferral_rate_fixed_threshold": 0.2144,
+          "automatic_error_fixed_threshold": 0.2096
+        },
+        "D4": {
+          "error_20_budget": 0.2133,
+          "deferral_rate_fixed_threshold": 0.235,
+          "automatic_error_fixed_threshold": 0.2029
+        },
+        "D5": {
+          "error_20_budget": 0.2069,
+          "deferral_rate_fixed_threshold": 0.2196,
+          "automatic_error_fixed_threshold": 0.2011
+        },
+        "D6_only_R_states": {
+          "error_20_budget": 0.2122,
+          "deferral_rate_fixed_threshold": 0.217,
+          "automatic_error_fixed_threshold": 0.2059
+        }
+      },
+      "dev_posts": 170,
+      "dev_accuracy_unseen": 0.7529,
+      "dev_accuracy_seen": 0.7824,
+      "seconds": 493
+    },
+    "srilanka_floods": {
+      "source_posts": 12220,
+      "posts": 888,
+      "C": 0.1,
+      "tau": 0.5,
+      "accuracy": 0.8435,
+      "macro_f1": 0.6427,
+      "methods": {
+        "D1": {
+          "error_20_budget": 0.0746,
+          "deferral_rate_fixed_threshold": 0.0912,
+          "automatic_error_fixed_threshold": 0.1115
+        },
+        "D4": {
+          "error_20_budget": 0.0746,
+          "deferral_rate_fixed_threshold": 0.0901,
+          "automatic_error_fixed_threshold": 0.12
+        },
+        "D5": {
+          "error_20_budget": 0.0817,
+          "deferral_rate_fixed_threshold": 0.0912,
+          "automatic_error_fixed_threshold": 0.109
+        },
+        "D6_only_R_states": {
+          "error_20_budget": 0.0887,
+          "deferral_rate_fixed_threshold": 0.0957,
+          "automatic_error_fixed_threshold": 0.1108
+        }
+      },
+      "dev_posts": 107,
+      "dev_accuracy_unseen": 0.8598,
+      "dev_accuracy_seen": 0.8692,
+      "seconds": 491
+    }
+  },
+  "macro": {
+    "accuracy": 0.7168,
+    "macro_f1": 0.5538,
+    "methods": {
+      "D1": {
+        "error_20_budget": 0.2153,
+        "deferral_rate_fixed_threshold": 0.2138,
+        "automatic_error_fixed_threshold": 0.2133
+      },
+      "D4": {
+        "error_20_budget": 0.2161,
+        "deferral_rate_fixed_threshold": 0.2237,
+        "automatic_error_fixed_threshold": 0.2149
+      },
+      "D5": {
+        "error_20_budget": 0.2079,
+        "deferral_rate_fixed_threshold": 0.2151,
+        "automatic_error_fixed_threshold": 0.2006
+      },
+      "D6_only_R_states": {
+        "error_20_budget": 0.2103,
+        "deferral_rate_fixed_threshold": 0.2118,
+        "automatic_error_fixed_threshold": 0.2046
+      }
+    }
+  },
+  "worst_event_by_accuracy": "california_wildfires",
+  "comparisons_20_budget": {
+    "D5 - D4": {
+      "macro_difference": -0.0082,
+      "ci95": [
+        -0.013,
+        -0.0044
+      ],
+      "by_event": {
+        "california_wildfires": -0.0259,
+        "hurricane_harvey": -0.0161,
+        "hurricane_irma": -0.002,
+        "hurricane_maria": -0.0036,
+        "iraq_iran_earthquake": -0.0105,
+        "mexico_earthquake": -0.0064,
+        "srilanka_floods": 0.0071
+      }
+    },
+    "D5 - D1": {
+      "macro_difference": -0.0074,
+      "ci95": [
+        -0.0118,
+        -0.0029
+      ],
+      "by_event": {
+        "california_wildfires": -0.0309,
+        "hurricane_harvey": -0.0128,
+        "hurricane_irma": -0.0076,
+        "hurricane_maria": -0.0016,
+        "iraq_iran_earthquake": 0.0026,
+        "mexico_earthquake": -0.0085,
+        "srilanka_floods": 0.0071
+      }
+    },
+    "D5 - D6_only_R_states": {
+      "macro_difference": -0.0024,
+      "ci95": [
+        -0.006,
+        0.0012
+      ],
+      "by_event": {
+        "california_wildfires": -0.003,
+        "hurricane_harvey": -0.003,
+        "hurricane_irma": -0.0024,
+        "hurricane_maria": 0.0016,
+        "iraq_iran_earthquake": 0.0026,
+        "mexico_earthquake": -0.0053,
+        "srilanka_floods": -0.007
+      }
+    }
+  }
+}

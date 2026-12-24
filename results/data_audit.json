@@ -1,0 +1,125 @@
+{
+  "revision": "10a5626ba112ab9c50369c473a2062bcf205d708",
+  "label_rows": 18082,
+  "posts": 18082,
+  "unmatched": 0,
+  "missing_state": 0,
+  "image_id_mismatch": 1,
+  "event_mismatch": 0,
+  "tweets_with_conflicting_text_labels": 40,
+  "state_total": {
+    "both": 8445,
+    "text_only": 4410,
+    "neither": 4298,
+    "image_only": 929
+  },
+  "state_by_split": {
+    "dev": {
+      "both": 1056,
+      "image_only": 108,
+      "neither": 517,
+      "text_only": 556
+    },
+    "test": {
+      "both": 1030,
+      "image_only": 121,
+      "neither": 504,
+      "text_only": 582
+    },
+    "train": {
+      "both": 6359,
+      "image_only": 700,
+      "neither": 3277,
+      "text_only": 3272
+    }
+  },
+  "state_by_event": {
+    "california_wildfires": {
+      "both": 923,
+      "image_only": 62,
+      "neither": 282,
+      "text_only": 322
+    },
+    "hurricane_harvey": {
+      "both": 2258,
+      "image_only": 199,
+      "neither": 906,
+      "text_only": 1071
+    },
+    "hurricane_irma": {
+      "both": 2018,
+      "image_only": 190,
+      "neither": 766,
+      "text_only": 1530
+    },
+    "hurricane_maria": {
+      "both": 1813,
+      "image_only": 418,
+      "neither": 1295,
+      "text_only": 1030
+    },
+    "iraq_iran_earthquake": {
+      "both": 398,
+      "image_only": 2,
+      "neither": 102,
+      "text_only": 95
+    },
+    "mexico_earthquake": {
+      "both": 806,
+      "image_only": 35,
+      "neither": 315,
+      "text_only": 224
+    },
+    "srilanka_floods": {
+      "both": 229,
+      "image_only": 23,
+      "neither": 632,
+      "text_only": 138
+    }
+  },
+  "state_by_post_label": {
+    "informative": {
+      "both": 8435,
+      "image_only": 482,
+      "neither": 12,
+      "text_only": 2192
+    },
+    "not_informative": {
+      "both": 10,
+      "image_only": 447,
+      "neither": 4286,
+      "text_only": 2218
+    }
+  },
+  "tweets_by_split": {
+    "train": 11584,
+    "dev": 2237,
+    "test": 2237
+  },
+  "tweet_overlap": {
+    "train/dev": 0,
+    "train/test": 0,
+    "dev/test": 0
+  },
+  "text_overlap": {
+    "train/dev": 4,
+    "train/test": 0,
+    "dev/test": 0
+  },
+  "drop_from_train": 4,
+  "empty_text": 0,
+  "confidence": {
+    "text_info_conf": {
+      "missing": 0,
+      "min": 0.2578,
+      "median": 0.7119,
+      "max": 1.0
+    },
+    "image_info_conf": {
+      "missing": 0,
+      "min": 0.2684,
+      "median": 1.0,
+      "max": 1.0
+    }
+  }
+}
