@@ -1,0 +1,137 @@
+{
+  "cpu": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+  "physical_cores": 4,
+  "ram_gb": 31.7,
+  "gpu": null,
+  "warmup": 20,
+  "measured": 200,
+  "trained_parameters": {
+    "joint_classifier": 4100,
+    "unimodal_heads": 1026,
+    "deferral_module": 14
+  },
+  "trained_system_kb": 22.9,
+  "clip_file_mb": 577.2,
+  "runs": {
+    "text": [
+      {
+        "latency_ms": {
+          "median": 40.4,
+          "p95": 49.3,
+          "mean": 38.6
+        },
+        "step_median_ms": {
+          "image_read_and_preprocess": 0.0,
+          "image_encoder": 0.0,
+          "text_encoder": 39.87,
+          "classifier": 0.46,
+          "deferral_module": 0.0
+        },
+        "cpu_seconds_per_post": 0.147,
+        "peak_memory_gb": 0.6,
+        "memory_before_models_gb": 0.4,
+        "load_seconds": 0.5,
+        "clip_parameters": 63428096
+      },
+      {
+        "latency_ms": {
+          "median": 41.3,
+          "p95": 52.7,
+          "mean": 40.2
+        },
+        "step_median_ms": {
+          "image_read_and_preprocess": 0.0,
+          "image_encoder": 0.0,
+          "text_encoder": 40.83,
+          "classifier": 0.45,
+          "deferral_module": 0.0
+        },
+        "cpu_seconds_per_post": 0.153,
+        "peak_memory_gb": 0.59,
+        "memory_before_models_gb": 0.4,
+        "load_seconds": 0.5,
+        "clip_parameters": 63428096
+      }
+    ],
+    "image": [
+      {
+        "latency_ms": {
+          "median": 126.6,
+          "p95": 148.6,
+          "mean": 126.8
+        },
+        "step_median_ms": {
+          "image_read_and_preprocess": 21.34,
+          "image_encoder": 104.41,
+          "text_encoder": 0.0,
+          "classifier": 0.46,
+          "deferral_module": 0.0
+        },
+        "cpu_seconds_per_post": 0.487,
+        "peak_memory_gb": 0.8,
+        "memory_before_models_gb": 0.4,
+        "load_seconds": 0.6,
+        "clip_parameters": 87849216
+      },
+      {
+        "latency_ms": {
+          "median": 126.2,
+          "p95": 149.7,
+          "mean": 127.8
+        },
+        "step_median_ms": {
+          "image_read_and_preprocess": 20.59,
+          "image_encoder": 105.0,
+          "text_encoder": 0.0,
+          "classifier": 0.45,
+          "deferral_module": 0.0
+        },
+        "cpu_seconds_per_post": 0.497,
+        "peak_memory_gb": 0.8,
+        "memory_before_models_gb": 0.4,
+        "load_seconds": 0.5,
+        "clip_parameters": 87849216
+      }
+    ],
+    "full": [
+      {
+        "latency_ms": {
+          "median": 165.8,
+          "p95": 197.0,
+          "mean": 167.8
+        },
+        "step_median_ms": {
+          "image_read_and_preprocess": 21.35,
+          "image_encoder": 105.41,
+          "text_encoder": 40.06,
+          "classifier": 0.47,
+          "deferral_module": 1.31
+        },
+        "cpu_seconds_per_post": 0.647,
+        "peak_memory_gb": 0.96,
+        "memory_before_models_gb": 0.4,
+        "load_seconds": 0.6,
+        "clip_parameters": 151277313
+      },
+      {
+        "latency_ms": {
+          "median": 168.9,
+          "p95": 204.1,
+          "mean": 170.8
+        },
+        "step_median_ms": {
+          "image_read_and_preprocess": 21.22,
+          "image_encoder": 106.37,
+          "text_encoder": 40.61,
+          "classifier": 0.47,
+          "deferral_module": 1.32
+        },
+        "cpu_seconds_per_post": 0.66,
+        "peak_memory_gb": 0.96,
+        "memory_before_models_gb": 0.4,
+        "load_seconds": 0.7,
+        "clip_parameters": 151277313
+      }
+    ]
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "split": "test",
+  "exploratory_after_test": true,
+  "automatic": 1790,
+  "automatic_errors": 326,
+  "errors_by_type": {
+    "neither -> text_only": 68,
+    "text_only -> both": 61,
+    "image_only -> both": 55,
+    "both -> text_only": 49,
+    "text_only -> neither": 48,
+    "neither -> both": 22,
+    "both -> neither": 6,
+    "both -> image_only": 5,
+    "image_only -> text_only": 5,
+    "image_only -> neither": 4,
+    "neither -> image_only": 3
+  },
+  "missed_informative": {
+    "count": 58,
+    "of_predicted_neither": 350
+  },
+  "wrong_text_part": {
+    "count": 209,
+    "share": 0.6411
+  },
+  "wrong_image_part": {
+    "count": 150,
+    "share": 0.4601
+  },
+  "error_by_event": {
+    "california_wildfires": {
+      "posts": 199,
+      "error": 0.1658
+    },
+    "hurricane_harvey": {
+      "posts": 466,
+      "error": 0.1545
+    },
+    "hurricane_irma": {
+      "posts": 440,
+      "error": 0.2455
+    },
+    "hurricane_maria": {
+      "posts": 394,
+      "error": 0.1853
+    },
+    "iraq_iran_earthquake": {
+      "posts": 63,
+      "error": 0.1429
+    },
+    "mexico_earthquake": {
+      "posts": 127,
+      "error": 0.2205
+    },
+    "srilanka_floods": {
+      "posts": 101,
+      "error": 0.0297
+    }
+  },
+  "error_by_true_state": {
+    "both": {
+      "posts": 907,
+      "error": 0.0662
+    },
+    "image_only": {
+      "posts": 76,
+      "error": 0.8421
+    },
+    "neither": {
+      "posts": 385,
+      "error": 0.2416
+    },
+    "text_only": {
+      "posts": 422,
+      "error": 0.2583
+    }
+  },
+  "error_by_text_words": {
+    "(2.999, 10.0]": 0.1886,
+    "(10.0, 12.0]": 0.1824,
+    "(12.0, 14.0]": 0.1815,
+    "(14.0, 24.0]": 0.1721
+  },
+  "error_by_annotator_confidence": {
+    "both labels 1.0": {
+      "posts": 552,
+      "error": 0.0616
+    },
+    "lower": {
+      "posts": 1238,
+      "error": 0.2359
+    }
+  },
+  "reviewed_confidence_range": [
+    0.739,
+    0.948
+  ],
+  "blind_review": {
+    "reviewer": "one AI assistant (Claude); not a human annotation",
+    "errors": {
+      "posts": 50,
+      "matches_label": 11,
+      "matches_model": 35,
+      "flags": {
+        "appeal": 7,
+        "generic_photo": 3,
+        "image_text": 11,
+        "opinion": 7,
+        "short": 0,
+        "unsure": 18
+      }
+    },
+    "correct_controls": {
+      "posts": 25,
+      "matches_label": 21,
+      "matches_model": 21,
+      "flags": {
+        "appeal": 2,
+        "generic_photo": 1,
+        "image_text": 3,
+        "opinion": 6,
+        "short": 2,
+        "unsure": 6
+      }
+    },
+    "outcome": {
+      "label_disputed": 35,
+      "model_error": 11,
+      "unclear": 4
+    },
+    "outcome_by_type": {
+      "image_only -> both": {
+        "label_disputed": 18,
+        "model_error": 8,
+        "unclear": 1
+      },
+      "neither -> both": {
+        "label_disputed": 1,
+        "unclear": 1
+      },
+      "text_only -> both": {
+        "label_disputed": 12,
+        "unclear": 2,
+        "model_error": 1
+      },
+      "text_only -> neither": {
+        "label_disputed": 4,
+        "model_error": 2
+      }
+    }
+  }
+}
