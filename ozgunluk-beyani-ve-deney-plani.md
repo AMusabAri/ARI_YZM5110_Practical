@@ -5,7 +5,7 @@
 **Kurum:** Yıldız Teknik Üniversitesi, Fen Bilimleri Enstitüsü, Fizik Yüksek Lisans Programı
 **Ders:** YZM5110 Multimodal Learning (Çoklu Öğrenme), Practical Project
 **Belge:** Özgünlük beyanı ve deney planı (24 Aralık 2026)
-**Durum:** Plan ve ara sonuçlar. E1-E5 geliştirmede çalıştırıldı; test kümesi `pre-test` etiketinde (2ad09e9) bir kez açıldı ve E1-E4 ölçüldü.
+**Durum:** Plan ve ara sonuçlar. E1-E5 geliştirmede çalıştırıldı; test kümesi `pre-test` etiketinde (6917501; yayımdan önceki kimliği 2ad09e9) bir kez açıldı ve E1-E4 ölçüldü.
 
 ## 1. Problem ve kullanıcı
 
@@ -427,7 +427,7 @@ Bundan sonra model, özellik, ayar ve eşik değişmez.
 3. **E1 ve E2 (tamamlandı).** Birleşik MLP basit referansı geçmedi; temel model olarak sınıf ağırlıklı lojistik regresyon sabitlendi.
 4. **E3, geliştirme kümesinde (tamamlandı).** Ayarlar eğitim içinde seçildi; test açılmadan yeni ayar denenmez.
 5. **E4 ve E5 provası (tamamlandı).** Girdi güvenlik denetimi (E4b) denendi ve önceden yazılan kurala göre reddedildi; son sistem D5'tir. Kod ve kurallar `pre-test` etiketiyle donduruldu, test bir kez açıldı ve E1-E4 ölçüldü (Bölüm 7).
-6. **E8 ve E9 (tamamlandı).** Kalan: demo, tablo ve şekil betikleri, rapor PDF'i, herkese açık repo; zaman kalırsa E6 ve E7.
+6. **E8 ve E9 (tamamlandı).** Şekil ve tablo betikleri, rapor PDF'i ve sunum hazır. Kalan: demo ve küçük çalıştırılabilir örnek; E6 ve E7 yapılmadı.
 
 **Zaman daralırsa kısaltılacaklar:** önce E7, sonra E6'nın elle inceleme kısmı (100 yerine 50), sonra E4'teki şiddet düzeyleri. E1, E2, E3, eksik/bozuk/çelişen girdi testlerinden en az birer koşul, E8 ve E9 hocanın zorunlu değerlendirmeleri olduğu için çıkarılmaz.
 
