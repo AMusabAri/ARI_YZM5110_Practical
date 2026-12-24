@@ -51,8 +51,8 @@ def groups_of(frame: pd.DataFrame) -> np.ndarray:
     return np.array([find(i) for i in range(len(frame))])
 
 
-def load(split: str) -> tuple[pd.DataFrame, dict]:
-    assert split in ("train", "dev"), "Test kümesi bu aşamada kapalıdır"
+def load(split: str, allow_test: bool = False) -> tuple[pd.DataFrame, dict]:
+    assert split in ("train", "dev") or (split == "test" and allow_test), "Test kümesini yalnızca 13_final_evaluation.py açar"
     processed = DATA / "processed"
     posts = pd.read_csv(processed / "posts.csv", dtype=str, keep_default_na=False)
     hashes = pd.read_csv(processed / "image_hashes.csv", dtype=str, keep_default_na=False)
@@ -196,6 +196,39 @@ def bootstrap_scores(y, predictions, draws):
     return f1 / len(predictions), accuracy / len(predictions)
 
 
+def product(t, v):
+    return np.stack([t[:, 1] * v[:, 1], t[:, 1] * v[:, 0], t[:, 0] * v[:, 1], t[:, 0] * v[:, 0]], axis=1)
+
+
+def analyse(frame, y, models):
+    """Model ölçütleri, eşleştirilmiş farklar ve bootstrap skorları; geliştirme ve test için ortaktır."""
+    disagree = (frame["text_info"] != frame["image_info"]).to_numpy()
+    entries, differences = {}, {}
+    for name, runs in models.items():
+        entry = aggregate([evaluate(y, p) for p in runs])
+        entry["accuracy_agree"] = round(float(np.mean([(p.argmax(1) == y)[~disagree].mean() for p in runs])), 4)
+        entry["accuracy_disagree"] = round(float(np.mean([(p.argmax(1) == y)[disagree].mean() for p in runs])), 4)
+        entry["confusion_mean"] = np.mean([confusion_matrix(y, p.argmax(1), labels=range(4)) for p in runs], axis=0).round(1).tolist()
+        entries[name] = entry
+
+    clusters = [np.flatnonzero(frame["sha256"] == s) for s in frame["sha256"].unique()]
+    generator = np.random.default_rng(13)
+    draws = [np.concatenate([clusters[c] for c in generator.integers(len(clusters), size=len(clusters))])
+             for _ in range(BOOTSTRAPS)]
+    scores = {n: bootstrap_scores(y, [p.argmax(1) for p in models[n]], draws)
+              for n in ("mlp_text", "mlp_image", "mlp_joint", "lr_text", "lr_image", "lr_joint", "independent_product")}
+    for a, b in (("mlp_joint", "mlp_text"), ("mlp_joint", "mlp_image"), ("lr_joint", "lr_text"), ("lr_joint", "lr_image"),
+                 ("mlp_joint", "lr_joint"), ("mlp_joint", "independent_product")):
+        entry = {}
+        for metric, index in (("macro_f1", 0), ("accuracy", 1)):
+            difference = scores[a][index] - scores[b][index]
+            point = entries[a][metric]["mean"] - entries[b][metric]["mean"]
+            entry[metric] = {"difference": round(point, 4),
+                             "ci95": [round(float(q), 4) for q in np.percentile(difference, [2.5, 97.5])]}
+        differences[f"{a} - {b}"] = entry
+    return entries, differences, scores
+
+
 def main() -> None:
     dev, _ = load("dev")
     y_dev = dev["state"].map(STATES.index).to_numpy()
@@ -231,9 +264,6 @@ def main() -> None:
         for job, p in pool.map(final_job, finals):
             fitted.setdefault(job[:3], []).append(p)
 
-    def product(t, v):
-        return np.stack([t[:, 1] * v[:, 1], t[:, 1] * v[:, 0], t[:, 0] * v[:, 1], t[:, 0] * v[:, 0]], axis=1)
-
     prior = np.bincount(y, minlength=4) / len(y)
     models = {
         "majority": [np.tile(prior, (len(y_dev), 1))],
@@ -246,35 +276,13 @@ def main() -> None:
     }
     assert all(np.isfinite(p).all() for p in train_oof.values())
 
+    entries, differences, _ = analyse(dev, y_dev, models)
+    for name, p in train_oof.items():
+        entries[name]["cv_macro_f1"] = round(float(macro_f1(y, p)), 4)
     disagree = (dev["text_info"] != dev["image_info"]).to_numpy()
     report = {"train_posts": len(y), "dev_posts": len(y_dev), "dev_disagreements": int(disagree.sum()),
-              "seeds": SEEDS, "models": {}, "dev_differences": {}}
-    for name, runs in models.items():
-        entry = aggregate([evaluate(y_dev, p) for p in runs])
-        entry["accuracy_agree"] = round(float(np.mean([(p.argmax(1) == y_dev)[~disagree].mean() for p in runs])), 4)
-        entry["accuracy_disagree"] = round(float(np.mean([(p.argmax(1) == y_dev)[disagree].mean() for p in runs])), 4)
-        entry["confusion_mean"] = np.mean([confusion_matrix(y_dev, p.argmax(1), labels=range(4)) for p in runs], axis=0).round(1).tolist()
-        if name in train_oof:
-            entry["cv_macro_f1"] = round(float(macro_f1(y, train_oof[name])), 4)
-        report["models"][name] = entry
+              "seeds": SEEDS, "models": entries, "dev_differences": differences}
     report["settings"] = {"_".join(k): {"setting": c["setting"], "epochs": c["epochs"], "cv_log_loss": round(c["cv_log_loss"], 4)} for k, c in chosen.items()}
-
-    clusters = [np.flatnonzero(dev["sha256"] == s) for s in dev["sha256"].unique()]
-    generator = np.random.default_rng(13)
-    draws = [np.concatenate([clusters[c] for c in generator.integers(len(clusters), size=len(clusters))])
-             for _ in range(BOOTSTRAPS)]
-    labels = {n: [p.argmax(1) for p in runs] for n, runs in models.items()}
-    scores = {n: bootstrap_scores(y_dev, labels[n], draws)
-              for n in ("mlp_text", "mlp_image", "mlp_joint", "lr_text", "lr_image", "lr_joint", "independent_product")}
-    for a, b in (("mlp_joint", "mlp_text"), ("mlp_joint", "mlp_image"), ("lr_joint", "lr_text"), ("lr_joint", "lr_image"),
-                 ("mlp_joint", "lr_joint"), ("mlp_joint", "independent_product")):
-        entry = {}
-        for metric, index in (("macro_f1", 0), ("accuracy", 1)):
-            difference = scores[a][index] - scores[b][index]
-            point = report["models"][a][metric]["mean"] - report["models"][b][metric]["mean"]
-            entry[metric] = {"difference": round(point, 4),
-                             "ci95": [round(float(q), 4) for q in np.percentile(difference, [2.5, 97.5])]}
-        report["dev_differences"][f"{a} - {b}"] = entry
 
     np.savez(DATA / "processed" / "e1_e2_predictions.npz",
              dev_id=dev["image_id"].to_numpy(dtype=str), train_id=train["image_id"].to_numpy(dtype=str),

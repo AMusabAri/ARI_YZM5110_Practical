@@ -1,4 +1,7 @@
-# YZM5110: Kanıt ilişkisine dayalı insana devretme
+# Relation-Aware Human Deferral for Multimodal Disaster Triage under a Fixed Review Budget
+
+**Author:** Abdullah Musab ARI, M.Sc. in Physics, Graduate School of Science and Engineering, Yıldız Technical University
+**Course:** YZM5110 - Multimodal Learning, Practical Project
 
 Afet paylaşımlarında metin-görsel ilişkisini kullanarak sınırlı insan inceleme bütçesini yönlendiren proje.
 Tasarım: [özgünlük beyanı ve deney planı](ozgunluk-beyani-ve-deney-plani.md).
@@ -31,12 +34,23 @@ Yaklaşık 2,5 GB indirme gerekir. Betikler sırayla çalıştırılır.
 & $HOME\venvs\yzm5110\Scripts\python.exe scripts\10_run_e5.py
 & $HOME\venvs\yzm5110\Scripts\python.exe scripts\11_image_sharpness.py
 & $HOME\venvs\yzm5110\Scripts\python.exe scripts\12_run_guard.py
+& $HOME\venvs\yzm5110\Scripts\python.exe scripts\13_final_evaluation.py
 & $HOME\venvs\yzm5110\Scripts\python.exe -m pytest -q tests
 ```
 
 Veri ve CLIP modeli sabit Hugging Face sürümlerinden indirilir; CrisisMMD dosyalarının sağlama toplamları denetlenir.
 Veri `~/yzm5110-data` klasörüne yazılır; `YZM5110_DATA` ortam değişkeniyle değiştirilebilir.
 Toplu sonuçlar `results/` klasöründedir.
+
+### Test kümesi
+
+Test ölçümü `pre-test` git etiketinde bir kez yapılır. Betik, dosyalar etiketten farklıysa veya `results/test_results.json` varsa çalışmaz.
+
+```powershell
+& $HOME\venvs\yzm5110\Scripts\python.exe scripts\05_extract_features.py --split test
+& $HOME\venvs\yzm5110\Scripts\python.exe scripts\08_corrupt_features.py --split test
+& $HOME\venvs\yzm5110\Scripts\python.exe scripts\13_final_evaluation.py --split test
+```
 
 ## Veri lisansı
 
