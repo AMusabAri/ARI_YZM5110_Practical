@@ -5,7 +5,7 @@
 **Kurum:** Yıldız Teknik Üniversitesi, Fen Bilimleri Enstitüsü, Fizik Yüksek Lisans Programı
 **Ders:** YZM5110 Multimodal Learning (Çoklu Öğrenme), Practical Project
 **Belge:** Özgünlük beyanı ve deney planı (24 Aralık 2026)
-**Durum:** Plan ve ara sonuçlar. E1-E5 test kümesi açılmadan çalıştırıldı; test kümesi kapalı.
+**Durum:** Plan ve ara sonuçlar. E1-E5 geliştirmede çalıştırıldı; test kümesi `pre-test` etiketinde (2ad09e9) bir kez açıldı ve E1-E4 ölçüldü.
 
 ## 1. Problem ve kullanıcı
 
@@ -358,13 +358,32 @@ Yüksek güvenle otomatik verilen 50 yanlış karar incelenir: metin içeren gö
 - **Çoklu test:** H1b, H2, H3 ve H4 için iki yönlü bootstrap p değerlerine Holm düzeltmesi; düzeltilmiş p < 0,05 da gerekir.
 - **Sonrası:** Sonuç ne olursa olsun model, özellik, ayar ve eşik değişmez. Sonradan yapılan her analiz "test sonrası, keşifsel" diye işaretlenir.
 
+### Test sonuçları (tek ölçüm, `results/test_results.json`)
+
+| Hipotez | Test tahmini | Holm p | Sonuç |
+|---|---|---:|---|
+| **H1** | D5 - D4 = -1,01 puan [-1,63; -0,17] | - | Koşul **kıl payı** sağlandı |
+| H1b | +0,08 puan [-0,64; 0,74] | 1,000 | Desteklenmedi |
+| H2 | Metne göre +0,120 [0,102; 0,138], görsele göre +0,076 [0,060; 0,094] | 0,004 | Desteklendi |
+| H3 | +0,58 puan [-1,34; 2,66] | 1,000 | Desteklenmedi |
+| H4 | Ortalama devretme artışı +0,05 puan [-1,67; 1,73] | 1,000 | Desteklenmedi |
+
+- **H1'in büyüklüğü:** 1.790 otomatik kararda hata 344'ten 326'ya iniyor. Bir hata daha fazla olsaydı 1 puanlık eşik tutmazdı. Aralık 1 puandan küçük etkileri de içeriyor.
+- **Mekanizma:** Güven + durum olasılıkları (%18,1) D5 (%18,2) ile aynı. CLIP benzerliğini çıkarmak hiçbir şeyi değiştirmiyor (0,00 puan). Kazancın çapraz modal ilişkiden geldiği söylenemez.
+- **Standart çözüme karşı:** D5, entropiyi (D2) geçiyor (-1,73 puan), ama en düşük güveni (D1) %20 bütçede güvenilir biçimde geçmiyor: -0,89 puan [-1,57; 0,11]. %10 bütçede (-0,94 [-1,49; -0,20]) ve AURC'de fark sıfırı dışlıyor.
+- **Basit modele karşı:** Birleşik MLP, yalnız en yüksek olasılıkla %20 bütçede %18,1 hata veriyor. Seçilen sistemin üstünlüğü bu bütçede hata değil, sınıf dengesidir: macro-F1 0,633'e karşı 0,568.
+- **Bozuk girdi:** Ağır bulanıklıkta devretme yine azalıyor (%19,8'den %13,4'e), otomatik kararların %64,0'ı yanlış. Metin kesilince artıyor (+7,2 ve +3,6 puan).
+- **Sabit eşik:** Geliştirmeden taşınan eşik testte %19,4 devretti (hedef %20).
+
+Bundan sonra model, özellik, ayar ve eşik değişmez.
+
 ## 8. Uygulama sırası ve durma noktaları
 
 1. **Veri doğrulama (tamamlandı):** Sayılar yeniden üretildi, görsel tekrarları listelendi.
 2. **Pilot (tamamlandı):** 200 geliştirme paylaşımında CLIP tekli girdide ortanca 173 ms, p95 241 ms; 16'lı grupta saniyede 8,9 paylaşım; en yüksek RAM 1,01 GB. Tüm veri için tahmin 34 dakika; Colab gerekmiyor. Kesin kaynak ölçümü E8'de tüm sistemle yapılır.
 3. **E1 ve E2 (tamamlandı).** Birleşik MLP basit referansı geçmedi; temel model olarak sınıf ağırlıklı lojistik regresyon sabitlendi.
 4. **E3, geliştirme kümesinde (tamamlandı).** Ayarlar eğitim içinde seçildi; test açılmadan yeni ayar denenmez.
-5. **E4 ve E5 provası (tamamlandı).** Girdi güvenlik denetimi (E4b) denendi ve önceden yazılan kurala göre reddedildi; son sistem D5'tir. Kod ve kurallar `pre-test` etiketiyle dondurulur, test bir kez açılır.
+5. **E4 ve E5 provası (tamamlandı).** Girdi güvenlik denetimi (E4b) denendi ve önceden yazılan kurala göre reddedildi; son sistem D5'tir. Kod ve kurallar `pre-test` etiketiyle donduruldu, test bir kez açıldı ve E1-E4 ölçüldü (Bölüm 7).
 6. **E6-E9**, demo ve rapor.
 
 **Zaman daralırsa kısaltılacaklar:** önce E7, sonra E6'nın elle inceleme kısmı (100 yerine 50), sonra E4'teki şiddet düzeyleri. E1, E2, E3, eksik/bozuk/çelişen girdi testlerinden en az birer koşul, E8 ve E9 hocanın zorunlu değerlendirmeleri olduğu için çıkarılmaz.

@@ -6,7 +6,7 @@
 Afet paylaşımlarında metin-görsel ilişkisini kullanarak sınırlı insan inceleme bütçesini yönlendiren proje.
 Tasarım: [özgünlük beyanı ve deney planı](ozgunluk-beyani-ve-deney-plani.md).
 
-**Durum:** Veri doğrulandı, görsel tekrarları listelendi, E1-E5 ve keşifsel girdi denetimi (E4b, reddedildi) test kümesi açılmadan çalıştırıldı (sonuçlar `results/` altında). Test kümesi kapalı.
+**Durum:** Veri doğrulandı, görsel tekrarları listelendi, E1-E5 ve keşifsel girdi denetimi (E4b, reddedildi) geliştirme kümesinde çalıştırıldı. Test kümesi `pre-test` etiketinde bir kez açıldı; sonuçlar `results/test_results.json` dosyasındadır.
 
 ## Kurulum (Windows, Python 3.12)
 
