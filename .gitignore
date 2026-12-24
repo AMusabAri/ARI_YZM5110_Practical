@@ -4,5 +4,7 @@ __pycache__/
 data/
 practical-project-description.pdf
 *.npz
-# Öğrenci numarası içerir; ayrı teslim edilir
-report/
+# Öğrenci numarası içerir; repoya girmez
+report/student_number.txt
+teslim/
+node_modules/

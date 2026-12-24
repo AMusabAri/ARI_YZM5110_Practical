@@ -8,6 +8,18 @@ Tasarım: [özgünlük beyanı ve deney planı](ozgunluk-beyani-ve-deney-plani.m
 
 **Durum:** Veri doğrulandı, görsel tekrarları listelendi, E1-E5 ve keşifsel girdi denetimi (E4b, reddedildi) geliştirme kümesinde çalıştırıldı. Test kümesi `pre-test` etiketinde bir kez açıldı; sonuçlar `results/test_results.json` dosyasındadır.
 
+## Klasörler
+
+| Yol | İçerik |
+|---|---|
+| [report/ARI_YZM5110_Practical.pdf](report/ARI_YZM5110_Practical.pdf) | Ayrıntılı rapor (İngilizce) |
+| [presentation/ARI_YZM5110_Presentation.pptx](presentation/ARI_YZM5110_Presentation.pptx) | 14 slaytlık sunum, konuşmacı notlarıyla (İngilizce) |
+| `scripts/` | Veri hazırlama, eğitim, deney, şekil ve rapor betikleri |
+| `results/` | Kayıtlı sonuçlar |
+| `tests/` | Otomatik denetimler |
+
+**Commit kimlikleri:** Yayımdan önce commit'lerdeki e-posta adresi değiştirildi, bu yüzden kimlikler değişti. `results/test_results.json` içindeki dondurulmuş `2ad09e9` commit'i burada `6917501` (`pre-test` etiketi) olarak yer alır; dosya içerikleri aynıdır.
+
 ## Kurulum (Windows, Python 3.12)
 
 Sanal ortam bilerek OneDrive dışındadır.
@@ -58,6 +70,17 @@ Test ölçümü `pre-test` git etiketinde bir kez yapılır. Betik, dosyalar eti
 & $HOME\venvs\yzm5110\Scripts\python.exe scripts\13_final_evaluation.py --split test
 & $HOME\venvs\yzm5110\Scripts\python.exe scripts\14_measure_resources.py
 & $HOME\venvs\yzm5110\Scripts\python.exe scripts\15_failure_analysis.py
+```
+
+### Şekiller, rapor ve sunum
+
+Veri veya model gerekmez; kayıtlı sonuçlar yeterlidir. Rapor için Chrome veya Edge, sunum için Node.js gerekir.
+
+```powershell
+& $HOME\venvs\yzm5110\Scripts\python.exe scripts\16_make_figures.py
+& $HOME\venvs\yzm5110\Scripts\python.exe scripts\17_build_report.py
+npm install --prefix presentation
+npm run build --prefix presentation
 ```
 
 ## Veri lisansı
