@@ -61,20 +61,25 @@ class System:
                 x[k], (train[f"{k}_info"] == "informative").to_numpy().astype(int)) for k in ("text", "image")}
 
         similarity = (x["text"] * x["image"]).sum(axis=1) / 512
+        self.y, self.oof = y, oof
         columns = m.describe(oof, saved["oof_independent_product"].astype(np.float64), similarity)
         wrong = (oof.argmax(1) != y).astype(int)
+        self.columns, self.wrong = columns, wrong
         self.gates = {n: m.make_gate(gates[n]["setting"], e.SEEDS[0]).fit(m.matrix(columns, g), wrong)
                       for n, g in METHODS.items()}
 
     def head(self, name, x):
         return self.heads[name].predict_proba(x)
 
-    def __call__(self, text, image):
+    def features(self, text, image):
         base = self.base.predict_proba(np.concatenate([text, image], axis=1))
         t, v = self.head("text", text), self.head("image", image)
         product = np.stack([t[:, 1] * v[:, 1], t[:, 1] * v[:, 0], t[:, 0] * v[:, 1], t[:, 0] * v[:, 0]], axis=1)
         similarity = (text * image).sum(axis=1) / 512
-        columns = m.describe(base, product, similarity)
+        return base, m.describe(base, product, similarity), similarity
+
+    def __call__(self, text, image):
+        base, columns, similarity = self.features(text, image)
         scores = {n: self.gates[n].predict_proba(m.matrix(columns, g))[:, 1] for n, g in METHODS.items()}
         return base, scores, similarity
 
@@ -90,21 +95,11 @@ def donors(frame, same_event, seed=13):
     return np.array(chosen)
 
 
-def main() -> None:
-    system = System()
-    dev, x = e.load("dev")
-    y = dev["state"].map(e.STATES.index).to_numpy()
-    base, scores, similarity = system(x["text"], x["image"])
-    reference = np.load(e.DATA / "processed" / "e3_dev_scores.npz")
-    assert np.allclose(base, reference["base"], atol=1e-3), "Temel model E3 ile aynı değil"
-    for name in METHODS:
-        assert np.allclose(scores[name], reference[name][0], atol=1e-3), f"{name} E3 ile aynı değil"
-    thresholds = {n: float(np.sort(s)[len(s) - round(0.2 * len(s))]) for n, s in scores.items()}
-
-    corrupt = np.load(e.DATA / "features" / "corrupt_dev.npz")
-    position = {k: i for i, k in enumerate(dev["image_id"])}
+def stress(system, data, x, y, corrupt, thresholds):
+    """Bozuk, çelişen ve eksik girdi ölçümleri; geliştirme ve test için ortaktır. Eşikler dışarıdan verilir."""
+    position = {k: i for i, k in enumerate(data["image_id"])}
     rows = np.array([position[k] for k in corrupt["image_id"]])
-    frame = dev.iloc[rows].reset_index(drop=True)
+    frame = data.iloc[rows].reset_index(drop=True)
     text, image, target = x["text"][rows], x["image"][rows], y[rows]
     text_true = (frame["text_info"] == "informative").to_numpy().astype(int)
     image_true = (frame["image_info"] == "informative").to_numpy().astype(int)
@@ -120,7 +115,7 @@ def main() -> None:
         conditions[name] = (text, image[d], (1 - text_true) * 2 + (1 - image_true[d]))
 
     draws = m.cluster_draws(frame["sha256"], 2000)
-    results, kept_clean, report = {}, {}, {}
+    results, kept_clean, report, changes = {}, {}, {}, {}
     for name, (t, v, truth) in conditions.items():
         p, s, sim = system(t, v)
         wrong = (p.argmax(1) != truth).astype(float)
@@ -131,6 +126,7 @@ def main() -> None:
             if name == "clean":
                 kept_clean[n] = deferred
             change = deferred - kept_clean[n]
+            changes[n, name] = change
             entry[n] = {
                 "deferral_rate_fixed_threshold": round(float(deferred.mean()), 4),
                 "deferral_change": round(float(change.mean()), 4),
@@ -169,8 +165,24 @@ def main() -> None:
                             "automatic_error": round(float(naive_wrong[~naive_deferred].mean()), 4) if (~naive_deferred).any() else None},
         }
 
-    output = {"split": "dev", "posts": len(rows), "thresholds": {k: round(v, 4) for k, v in thresholds.items()},
-              "conditions": report, "swap_detection_auroc": detection, "missing": missing}
+    parts = {"posts": len(rows), "conditions": report, "swap_detection_auroc": detection, "missing": missing}
+    return parts, changes, draws
+
+
+def main() -> None:
+    system = System()
+    dev, x = e.load("dev")
+    y = dev["state"].map(e.STATES.index).to_numpy()
+    base, scores, similarity = system(x["text"], x["image"])
+    reference = np.load(e.DATA / "processed" / "e3_dev_scores.npz")
+    assert np.allclose(base, reference["base"], atol=1e-3), "Temel model E3 ile aynı değil"
+    for name in METHODS:
+        assert np.allclose(scores[name], reference[name][0], atol=1e-3), f"{name} E3 ile aynı değil"
+    thresholds = {n: float(np.sort(s)[len(s) - round(0.2 * len(s))]) for n, s in scores.items()}
+
+    corrupt = np.load(e.DATA / "features" / "corrupt_dev.npz")
+    parts, _, _ = stress(system, dev, x, y, corrupt, thresholds)
+    output = {"split": "dev", "posts": parts.pop("posts"), "thresholds": {k: round(v, 4) for k, v in thresholds.items()}, **parts}
     text_out = json.dumps(output, indent=2, ensure_ascii=False)
     (ROOT / "results" / "e4_dev.json").write_text(text_out + "\n", encoding="utf-8")
     print(text_out)

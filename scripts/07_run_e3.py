@@ -196,6 +196,60 @@ def choose_base(train, y, saved):
     return winner, oof[winner], report
 
 
+def analyse(frame, y, base, scores):
+    """Devretme yöntemlerinin ölçütleri ve eşleştirilmiş farkları; geliştirme ve test için ortaktır."""
+    wrong = (base.argmax(1) != y).astype(int)
+    disagree = (frame["text_info"] != frame["image_info"]).to_numpy()
+    missed = ((base.argmax(1) == 3) & (y != 3)).astype(int)
+    methods = {"D0": {"selective_error": {str(b): round(float(wrong.mean()), 4) for b in BUDGETS},
+                      "aurc": round(float(wrong.mean()), 4)},
+               "D7": {"selective_error": {str(b): round(float(risk(wrong, wrong, b)), 4) for b in BUDGETS},
+                      "aurc": round(float(aurc(wrong, wrong)), 4)}}
+    for name, runs in scores.items():
+        keep = [kept(s, 0.2) for s in runs]
+        methods[name] = {
+            "selective_error": {str(b): round(float(np.mean([risk(s, wrong, b) for s in runs])), 4) for b in BUDGETS},
+            "aurc": round(float(np.mean([aurc(s, wrong) for s in runs])), 4),
+            "error_auroc": round(float(np.mean([roc_auc_score(wrong, s) for s in runs])), 4),
+            "seed_sd_at_20": round(float(np.std([risk(s, wrong, 0.2) for s in runs], ddof=1)), 4) if len(runs) > 1 else None,
+            "deferred_share_of_disagreements_at_20": round(float(np.mean([1 - disagree[k].sum() / disagree.sum() for k in keep])), 4),
+            "missed_informative_at_20": round(float(np.mean([missed[k].sum() for k in keep])), 1),
+        }
+
+    draws = cluster_draws(frame["sha256"], 2000)
+    samples = {n: {"risk": {b: np.zeros(len(draws)) for b in BUDGETS}, "aurc": np.zeros(len(draws)),
+                   "gap": np.zeros(len(draws))} for n in scores}
+    for i, draw in enumerate(draws):
+        w, d = wrong[draw], disagree[draw]
+        for name, runs in scores.items():
+            for s in runs:
+                order = np.argsort(s[draw], kind="stable")
+                errors = np.cumsum(w[order]) / np.arange(1, len(w) + 1)
+                samples[name]["aurc"][i] += errors.mean() / len(runs)
+                for b in BUDGETS:
+                    samples[name]["risk"][b][i] += errors[len(w) - round(b * len(w)) - 1] / len(runs)
+                k = order[:len(w) - round(0.2 * len(w))]
+                samples[name]["gap"][i] += (w[k][d[k]].mean() - w[k][~d[k]].mean()) / len(runs)
+
+    def gap(name):
+        return np.mean([wrong[k][disagree[k]].mean() - wrong[k][~disagree[k]].mean()
+                        for k in (kept(s, 0.2) for s in scores[name])])
+
+    comparisons = {}
+    pairs = [("D5", o) for o in ("D4", "D1", "D2", "D3", *[g for g in GATES if g.startswith("D6")])] + [("D4", "D1")]
+    for a, b in pairs:
+        entry = {str(q): {"difference": round(float(np.mean([risk(s, wrong, q) for s in scores[a]])
+                                                      - np.mean([risk(s, wrong, q) for s in scores[b]])), 4),
+                          "ci95": interval(samples[a]["risk"][q] - samples[b]["risk"][q])} for q in BUDGETS}
+        entry["aurc"] = {"difference": round(float(np.mean([aurc(s, wrong) for s in scores[a]])
+                                                     - np.mean([aurc(s, wrong) for s in scores[b]])), 4),
+                         "ci95": interval(samples[a]["aurc"] - samples[b]["aurc"])}
+        comparisons[f"{a} - {b}"] = entry
+
+    h3 = {"difference": round(float(gap("D5") - gap("D4")), 4), "ci95": interval(samples["D5"]["gap"] - samples["D4"]["gap"])}
+    return methods, comparisons, h3, samples
+
+
 def main() -> None:
     train, train_x = e.load("train")
     dev, dev_x = e.load("dev")
@@ -228,60 +282,14 @@ def main() -> None:
         gates[name] = {"setting": gates[name]["setting"], "cv_log_loss": round(gates[name]["cv_log_loss"], 4),
                        "cv_auroc": round(gates[name]["cv_auroc"], 4)}
 
+    methods, comparisons, h3, _ = analyse(dev, y_dev, base_dev, scores)
     disagree = (dev["text_info"] != dev["image_info"]).to_numpy()
-    missed = ((base_dev.argmax(1) == 3) & (y_dev != 3)).astype(int)
-    methods = {"D0": {"selective_error": {str(b): round(float(wrong_dev.mean()), 4) for b in BUDGETS},
-                      "aurc": round(float(wrong_dev.mean()), 4)},
-               "D7": {"selective_error": {str(b): round(float(risk(wrong_dev, wrong_dev, b)), 4) for b in BUDGETS},
-                      "aurc": round(float(aurc(wrong_dev, wrong_dev)), 4)}}
-    for name, runs in scores.items():
-        keep = [kept(s, 0.2) for s in runs]
-        methods[name] = {
-            "selective_error": {str(b): round(float(np.mean([risk(s, wrong_dev, b) for s in runs])), 4) for b in BUDGETS},
-            "aurc": round(float(np.mean([aurc(s, wrong_dev) for s in runs])), 4),
-            "error_auroc": round(float(np.mean([roc_auc_score(wrong_dev, s) for s in runs])), 4),
-            "seed_sd_at_20": round(float(np.std([risk(s, wrong_dev, 0.2) for s in runs], ddof=1)), 4) if len(runs) > 1 else None,
-            "deferred_share_of_disagreements_at_20": round(float(np.mean([1 - disagree[k].sum() / disagree.sum() for k in keep])), 4),
-            "missed_informative_at_20": round(float(np.mean([missed[k].sum() for k in keep])), 1),
-        }
-
-    draws = cluster_draws(dev["sha256"], 2000)
-    samples = {n: {"risk": {b: np.zeros(len(draws)) for b in BUDGETS}, "aurc": np.zeros(len(draws)),
-                   "gap": np.zeros(len(draws))} for n in scores}
-    for i, draw in enumerate(draws):
-        w, d = wrong_dev[draw], disagree[draw]
-        for name, runs in scores.items():
-            for s in runs:
-                order = np.argsort(s[draw], kind="stable")
-                errors = np.cumsum(w[order]) / np.arange(1, len(w) + 1)
-                samples[name]["aurc"][i] += errors.mean() / len(runs)
-                for b in BUDGETS:
-                    samples[name]["risk"][b][i] += errors[len(w) - round(b * len(w)) - 1] / len(runs)
-                k = order[:len(w) - round(0.2 * len(w))]
-                samples[name]["gap"][i] += (w[k][d[k]].mean() - w[k][~d[k]].mean()) / len(runs)
-
-    def gap(name):
-        return np.mean([wrong_dev[k][disagree[k]].mean() - wrong_dev[k][~disagree[k]].mean()
-                        for k in (kept(s, 0.2) for s in scores[name])])
-
-    comparisons = {}
-    pairs = [("D5", o) for o in ("D4", "D1", "D2", "D3", *[g for g in GATES if g.startswith("D6")])] + [("D4", "D1")]
-    for a, b in pairs:
-        entry = {str(q): {"difference": round(float(np.mean([risk(s, wrong_dev, q) for s in scores[a]])
-                                                      - np.mean([risk(s, wrong_dev, q) for s in scores[b]])), 4),
-                          "ci95": interval(samples[a]["risk"][q] - samples[b]["risk"][q])} for q in BUDGETS}
-        entry["aurc"] = {"difference": round(float(np.mean([aurc(s, wrong_dev) for s in scores[a]])
-                                                     - np.mean([aurc(s, wrong_dev) for s in scores[b]])), 4),
-                         "ci95": interval(samples[a]["aurc"] - samples[b]["aurc"])}
-        comparisons[f"{a} - {b}"] = entry
-
     report = {
         "split": "dev", "posts": len(y_dev), "disagreements": int(disagree.sum()), "base_tau": tau,
         "base_error": round(float(wrong_dev.mean()), 4), "oof_error": round(float(wrong.mean()), 4),
         "temperature": round(float(t), 3), "gates": gates, "methods": methods, "comparisons": comparisons,
         "H1": {"budget": 0.2, **comparisons["D5 - D4"]["0.2"], "required_difference": -0.01},
-        "H3_disagree_minus_agree": {"difference": round(float(gap("D5") - gap("D4")), 4),
-                                    "ci95": interval(samples["D5"]["gap"] - samples["D4"]["gap"])},
+        "H3_disagree_minus_agree": h3,
     }
     np.savez(e.DATA / "processed" / "e3_dev_scores.npz", dev_id=dev["image_id"].to_numpy(dtype=str), base=base_dev,
              wrong=wrong_dev, **{n: np.stack(r) for n, r in scores.items()})

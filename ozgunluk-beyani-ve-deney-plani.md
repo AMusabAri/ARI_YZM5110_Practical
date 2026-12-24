@@ -1,6 +1,9 @@
 # Afet paylaşımlarında kanıt ilişkisine dayalı insana devretme
 
-**Ders:** YZM5110 Uygulamalı Proje
+**İngilizce başlık:** Relation-Aware Human Deferral for Multimodal Disaster Triage under a Fixed Review Budget
+**Hazırlayan:** Abdullah Musab ARI
+**Kurum:** Yıldız Teknik Üniversitesi, Fen Bilimleri Enstitüsü, Fizik Yüksek Lisans Programı
+**Ders:** YZM5110 Multimodal Learning (Çoklu Öğrenme), Practical Project
 **Belge:** Özgünlük beyanı ve deney planı (24 Aralık 2026)
 **Durum:** Plan ve ara sonuçlar. E1-E5 test kümesi açılmadan çalıştırıldı; test kümesi kapalı.
 
@@ -341,13 +344,27 @@ Yüksek güvenle otomatik verilen 50 yanlış karar incelenir: metin içeren gö
 - **Ayar seçimi:** Tüm yöntemler aynı sayıda ayar denemesi alır.
 - **Dondurma:** Test kümesi açılmadan önce kod ve ayarlar etiketlenir (`pre-test`).
 
+### Test ölçümünün kesin kuralları (test açılmadan önce yazıldı)
+
+`scripts/13_final_evaluation.py --split test` bir kez çalışır; dosyalar `pre-test` etiketinden farklıysa veya sonuç dosyası varsa başlamaz. Aynı betik geliştirme kümesinde prova edildi ve kayıtlı sonuçları yeniden üretti.
+
+- **Kapsam:** E1-E3 testteki 2.237 paylaşımın tümünde, E4 geliştirmedeki gibi seed 13 ile seçilen sabit 1.000 test paylaşımında. E5 test kullanmaz, E4b reddedildiği için ölçülmez.
+- **Sabit eşik:** Temiz geliştirme kümesinin en riskli %20'sini ayıran D4 ve D5 eşikleri teste aynen taşınır.
+- **H1:** D5 - D4 farkı en çok -1,0 puan **ve** %95 aralığı sıfırın altında.
+- **H1b:** D5 - "C + durum olasılıkları" farkının %95 aralığı sıfırın altında.
+- **H2:** Aynı ailedeki MLP'lerle sınanır; birleşik model hem yalnız metni hem yalnız görseli macro-F1'de geçmelidir (p, iki karşılaştırmanın büyüğüdür). Sınıf ağırlıklı temel model ağırlıksız tekli modellerle karşılaştırılmaz; ayrıca raporlanır.
+- **H3:** D5'in D4'e göre hata farkı, uyuşmazlık grubunda uyum grubuna göre daha negatif olmalıdır (%95 aralık sıfırın altında).
+- **H4:** D5'in sabit eşikte devretme artışının 13 bozuk koşul üzerindeki ortalaması sıfırın üstünde olmalıdır. `resized` yalnızca kontroldür. Koşullar ayrıca tek tek raporlanır.
+- **Çoklu test:** H1b, H2, H3 ve H4 için iki yönlü bootstrap p değerlerine Holm düzeltmesi; düzeltilmiş p < 0,05 da gerekir.
+- **Sonrası:** Sonuç ne olursa olsun model, özellik, ayar ve eşik değişmez. Sonradan yapılan her analiz "test sonrası, keşifsel" diye işaretlenir.
+
 ## 8. Uygulama sırası ve durma noktaları
 
 1. **Veri doğrulama (tamamlandı):** Sayılar yeniden üretildi, görsel tekrarları listelendi.
 2. **Pilot (tamamlandı):** 200 geliştirme paylaşımında CLIP tekli girdide ortanca 173 ms, p95 241 ms; 16'lı grupta saniyede 8,9 paylaşım; en yüksek RAM 1,01 GB. Tüm veri için tahmin 34 dakika; Colab gerekmiyor. Kesin kaynak ölçümü E8'de tüm sistemle yapılır.
 3. **E1 ve E2 (tamamlandı).** Birleşik MLP basit referansı geçmedi; temel model olarak sınıf ağırlıklı lojistik regresyon sabitlendi.
 4. **E3, geliştirme kümesinde (tamamlandı).** Ayarlar eğitim içinde seçildi; test açılmadan yeni ayar denenmez.
-5. **E4 ve E5 provası (tamamlandı).** Girdi güvenlik denetimi (E4b) denendi ve önceden yazılan kurala göre reddedildi; son sistem D5'tir. Sırada her şeyin dondurulması ve testin bir kez açılması var.
+5. **E4 ve E5 provası (tamamlandı).** Girdi güvenlik denetimi (E4b) denendi ve önceden yazılan kurala göre reddedildi; son sistem D5'tir. Kod ve kurallar `pre-test` etiketiyle dondurulur, test bir kez açılır.
 6. **E6-E9**, demo ve rapor.
 
 **Zaman daralırsa kısaltılacaklar:** önce E7, sonra E6'nın elle inceleme kısmı (100 yerine 50), sonra E4'teki şiddet düzeyleri. E1, E2, E3, eksik/bozuk/çelişen girdi testlerinden en az birer koşul, E8 ve E9 hocanın zorunlu değerlendirmeleri olduğu için çıkarılmaz.
