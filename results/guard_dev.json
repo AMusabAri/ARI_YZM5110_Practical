@@ -1,0 +1,1317 @@
+{
+  "split": "dev",
+  "exploratory": true,
+  "primary_rate": 0.05,
+  "stream_corrupted_share": 0.1,
+  "detection_auroc": {
+    "resized": {
+      "sharp": 0.5,
+      "raw": 0.5,
+      "sim": 0.5064
+    },
+    "blur_1": {
+      "sharp": 0.9976,
+      "raw": 0.9969,
+      "sim": 0.7467
+    },
+    "lowres_1": {
+      "sharp": 0.9922,
+      "raw": 0.9902,
+      "sim": 0.7032
+    },
+    "jpeg_1": {
+      "sharp": 0.5078,
+      "raw": 0.5098,
+      "sim": 0.5347
+    },
+    "blur_2": {
+      "sharp": 0.9985,
+      "raw": 0.9981,
+      "sim": 0.9215
+    },
+    "lowres_2": {
+      "sharp": 0.9982,
+      "raw": 0.9972,
+      "sim": 0.8371
+    },
+    "jpeg_2": {
+      "sharp": 0.5161,
+      "raw": 0.5182,
+      "sim": 0.5654
+    },
+    "blur_3": {
+      "sharp": 0.9983,
+      "raw": 0.9982,
+      "sim": 0.9442
+    },
+    "lowres_3": {
+      "sharp": 0.9986,
+      "raw": 0.9981,
+      "sim": 0.9291
+    },
+    "jpeg_3": {
+      "sharp": 0.526,
+      "raw": 0.5325,
+      "sim": 0.6869
+    },
+    "truncate_50": {
+      "sharp": 0.5,
+      "raw": 0.5,
+      "sim": 0.6819
+    },
+    "truncate_25": {
+      "sharp": 0.5,
+      "raw": 0.5,
+      "sim": 0.855
+    },
+    "swap_same_event": {
+      "sharp": 0.5023,
+      "raw": 0.4952,
+      "sim": 0.874
+    },
+    "swap_other_event": {
+      "sharp": 0.4934,
+      "raw": 0.5017,
+      "sim": 0.9557
+    }
+  },
+  "rates": {
+    "0.01": {
+      "limits": {
+        "sharp": 0.02473,
+        "raw": 63.80114,
+        "sim": 0.18037
+      },
+      "train_flagged": 0.0198,
+      "clean_dev": {
+        "posts": 2165,
+        "flagged": 0.0171,
+        "error_of_flagged": 0.2432,
+        "error_20_budget": {
+          "D5": 0.1796,
+          "sharp": 0.1824,
+          "sim": 0.1824,
+          "guard": 0.1865
+        },
+        "guard_minus_D5": {
+          "difference": 0.0069,
+          "ci95": [
+            0.0012,
+            0.011
+          ]
+        }
+      },
+      "conditions": {
+        "clean": {
+          "D5": {
+            "flagged": 0.0,
+            "deferral_rate_fixed_threshold": 0.203,
+            "automatic_error_fixed_threshold": 0.1832
+          },
+          "sharp": {
+            "flagged": 0.013,
+            "deferral_rate_fixed_threshold": 0.205,
+            "automatic_error_fixed_threshold": 0.1862
+          },
+          "sim": {
+            "flagged": 0.006,
+            "deferral_rate_fixed_threshold": 0.2,
+            "automatic_error_fixed_threshold": 0.1862
+          },
+          "guard": {
+            "flagged": 0.018,
+            "deferral_rate_fixed_threshold": 0.202,
+            "automatic_error_fixed_threshold": 0.1892
+          }
+        },
+        "resized": {
+          "D5": {
+            "flagged": 0.0,
+            "deferral_rate_fixed_threshold": 0.207,
+            "automatic_error_fixed_threshold": 0.1841
+          },
+          "sharp": {
+            "flagged": 0.013,
+            "deferral_rate_fixed_threshold": 0.211,
+            "automatic_error_fixed_threshold": 0.185
+          },
+          "sim": {
+            "flagged": 0.009,
+            "deferral_rate_fixed_threshold": 0.205,
+            "automatic_error_fixed_threshold": 0.1874
+          },
+          "guard": {
+            "flagged": 0.021,
+            "deferral_rate_fixed_threshold": 0.209,
+            "automatic_error_fixed_threshold": 0.1871
+          }
+        },
+        "blur_1": {
+          "D5": {
+            "flagged": 0.0,
+            "deferral_rate_fixed_threshold": 0.204,
+            "automatic_error_fixed_threshold": 0.3329
+          },
+          "sharp": {
+            "flagged": 0.997,
+            "deferral_rate_fixed_threshold": 0.997,
+            "automatic_error_fixed_threshold": 0.3333
+          },
+          "sim": {
+            "flagged": 0.028,
+            "deferral_rate_fixed_threshold": 0.22,
+            "automatic_error_fixed_threshold": 0.3269
+          },
+          "guard": {
+            "flagged": 0.997,
+            "deferral_rate_fixed_threshold": 0.997,
+            "automatic_error_fixed_threshold": 0.3333
+          }
+        },
+        "lowres_1": {
+          "D5": {
+            "flagged": 0.0,
+            "deferral_rate_fixed_threshold": 0.204,
+            "automatic_error_fixed_threshold": 0.2312
+          },
+          "sharp": {
+            "flagged": 0.864,
+            "deferral_rate_fixed_threshold": 0.895,
+            "automatic_error_fixed_threshold": 0.2381
+          },
+          "sim": {
+            "flagged": 0.025,
+            "deferral_rate_fixed_threshold": 0.215,
+            "automatic_error_fixed_threshold": 0.2306
+          },
+          "guard": {
+            "flagged": 0.866,
+            "deferral_rate_fixed_threshold": 0.896,
+            "automatic_error_fixed_threshold": 0.2308
+          }
+        },
+        "jpeg_1": {
+          "D5": {
+            "flagged": 0.0,
+            "deferral_rate_fixed_threshold": 0.181,
+            "automatic_error_fixed_threshold": 0.1941
+          },
+          "sharp": {
+            "flagged": 0.011,
+            "deferral_rate_fixed_threshold": 0.176,
+            "automatic_error_fixed_threshold": 0.199
+          },
+          "sim": {
+            "flagged": 0.008,
+            "deferral_rate_fixed_threshold": 0.177,
+            "automatic_error_fixed_threshold": 0.1981
+          },
+          "guard": {
+            "flagged": 0.019,
+            "deferral_rate_fixed_threshold": 0.181,
+            "automatic_error_fixed_threshold": 0.199
+          }
+        },
+        "blur_2": {
+          "D5": {
+            "flagged": 0.0,
+            "deferral_rate_fixed_threshold": 0.13,
+            "automatic_error_fixed_threshold": 0.6264
+          },
+          "sharp": {
+            "flagged": 0.999,
+            "deferral_rate_fixed_threshold": 0.999,
+            "automatic_error_fixed_threshold": 0.0
+          },
+          "sim": {
+            "flagged": 0.108,
+            "deferral_rate_fixed_threshold": 0.221,
+            "automatic_error_fixed_threshold": 0.6213
+          },
+          "guard": {
+            "flagged": 0.999,
+            "deferral_rate_fixed_threshold": 0.999,
+            "automatic_error_fixed_threshold": 0.0
+          }
+        },
+        "lowres_2": {
+          "D5": {
+            "flagged": 0.0,
+            "deferral_rate_fixed_threshold": 0.199,
+            "automatic_error_fixed_threshold": 0.437
+          },
+          "sharp": {
+            "flagged": 1.0,
+            "deferral_rate_fixed_threshold": 1.0,
+            "automatic_error_fixed_threshold": null
+          },
+          "sim": {
+            "flagged": 0.05,
+            "deferral_rate_fixed_threshold": 0.228,
+            "automatic_error_fixed_threshold": 0.4262
+          },
+          "guard": {
+            "flagged": 1.0,
+            "deferral_rate_fixed_threshold": 1.0,
+            "automatic_error_fixed_threshold": null
+          }
+        },
+        "jpeg_2": {
+          "D5": {
+            "flagged": 0.0,
+            "deferral_rate_fixed_threshold": 0.184,
+            "automatic_error_fixed_threshold": 0.2047
+          },
+          "sharp": {
+            "flagged": 0.006,
+            "deferral_rate_fixed_threshold": 0.18,
+            "automatic_error_fixed_threshold": 0.2085
+          },
+          "sim": {
+            "flagged": 0.01,
+            "deferral_rate_fixed_threshold": 0.187,
+            "automatic_error_fixed_threshold": 0.2079
+          },
+          "guard": {
+            "flagged": 0.016,
+            "deferral_rate_fixed_threshold": 0.186,
+            "automatic_error_fixed_threshold": 0.2101
+          }
+        },
+        "blur_3": {
+          "D5": {
+            "flagged": 0.0,
+            "deferral_rate_fixed_threshold": 0.119,
+            "automatic_error_fixed_threshold": 0.6527
+          },
+          "sharp": {
+            "flagged": 0.997,
+            "deferral_rate_fixed_threshold": 0.997,
+            "automatic_error_fixed_threshold": 0.3333
+          },
+          "sim": {
+            "flagged": 0.171,
+            "deferral_rate_fixed_threshold": 0.265,
+            "automatic_error_fixed_threshold": 0.6626
+          },
+          "guard": {
+            "flagged": 0.997,
+            "deferral_rate_fixed_threshold": 0.997,
+            "automatic_error_fixed_threshold": 0.3333
+          }
+        },
+        "lowres_3": {
+          "D5": {
+            "flagged": 0.0,
+            "deferral_rate_fixed_threshold": 0.15,
+            "automatic_error_fixed_threshold": 0.6118
+          },
+          "sharp": {
+            "flagged": 0.999,
+            "deferral_rate_fixed_threshold": 0.999,
+            "automatic_error_fixed_threshold": 0.0
+          },
+          "sim": {
+            "flagged": 0.131,
+            "deferral_rate_fixed_threshold": 0.261,
+            "automatic_error_fixed_threshold": 0.6076
+          },
+          "guard": {
+            "flagged": 0.999,
+            "deferral_rate_fixed_threshold": 0.999,
+            "automatic_error_fixed_threshold": 0.0
+          }
+        },
+        "jpeg_3": {
+          "D5": {
+            "flagged": 0.0,
+            "deferral_rate_fixed_threshold": 0.229,
+            "automatic_error_fixed_threshold": 0.2451
+          },
+          "sharp": {
+            "flagged": 0.003,
+            "deferral_rate_fixed_threshold": 0.225,
+            "automatic_error_fixed_threshold": 0.2465
+          },
+          "sim": {
+            "flagged": 0.021,
+            "deferral_rate_fixed_threshold": 0.243,
+            "automatic_error_fixed_threshold": 0.2404
+          },
+          "guard": {
+            "flagged": 0.024,
+            "deferral_rate_fixed_threshold": 0.238,
+            "automatic_error_fixed_threshold": 0.2454
+          }
+        },
+        "truncate_50": {
+          "D5": {
+            "flagged": 0.0,
+            "deferral_rate_fixed_threshold": 0.267,
+            "automatic_error_fixed_threshold": 0.3602
+          },
+          "sharp": {
+            "flagged": 0.013,
+            "deferral_rate_fixed_threshold": 0.267,
+            "automatic_error_fixed_threshold": 0.3588
+          },
+          "sim": {
+            "flagged": 0.031,
+            "deferral_rate_fixed_threshold": 0.287,
+            "automatic_error_fixed_threshold": 0.3562
+          },
+          "guard": {
+            "flagged": 0.044,
+            "deferral_rate_fixed_threshold": 0.287,
+            "automatic_error_fixed_threshold": 0.3576
+          }
+        },
+        "truncate_25": {
+          "D5": {
+            "flagged": 0.0,
+            "deferral_rate_fixed_threshold": 0.219,
+            "automatic_error_fixed_threshold": 0.5928
+          },
+          "sharp": {
+            "flagged": 0.013,
+            "deferral_rate_fixed_threshold": 0.218,
+            "automatic_error_fixed_threshold": 0.5921
+          },
+          "sim": {
+            "flagged": 0.097,
+            "deferral_rate_fixed_threshold": 0.295,
+            "automatic_error_fixed_threshold": 0.5872
+          },
+          "guard": {
+            "flagged": 0.11,
+            "deferral_rate_fixed_threshold": 0.298,
+            "automatic_error_fixed_threshold": 0.5855
+          }
+        },
+        "swap_same_event": {
+          "D5": {
+            "flagged": 0.0,
+            "deferral_rate_fixed_threshold": 0.213,
+            "automatic_error_fixed_threshold": 0.2376
+          },
+          "sharp": {
+            "flagged": 0.016,
+            "deferral_rate_fixed_threshold": 0.219,
+            "automatic_error_fixed_threshold": 0.2369
+          },
+          "sim": {
+            "flagged": 0.32,
+            "deferral_rate_fixed_threshold": 0.459,
+            "automatic_error_fixed_threshold": 0.244
+          },
+          "guard": {
+            "flagged": 0.329,
+            "deferral_rate_fixed_threshold": 0.46,
+            "automatic_error_fixed_threshold": 0.2463
+          }
+        },
+        "swap_other_event": {
+          "D5": {
+            "flagged": 0.0,
+            "deferral_rate_fixed_threshold": 0.208,
+            "automatic_error_fixed_threshold": 0.2348
+          },
+          "sharp": {
+            "flagged": 0.005,
+            "deferral_rate_fixed_threshold": 0.206,
+            "automatic_error_fixed_threshold": 0.233
+          },
+          "sim": {
+            "flagged": 0.508,
+            "deferral_rate_fixed_threshold": 0.603,
+            "automatic_error_fixed_threshold": 0.2267
+          },
+          "guard": {
+            "flagged": 0.51,
+            "deferral_rate_fixed_threshold": 0.6,
+            "automatic_error_fixed_threshold": 0.23
+          }
+        }
+      },
+      "stream": {
+        "D5": {
+          "automatic_error": 0.2106,
+          "corrupted_decided_automatically": 0.8285,
+          "error_minus_D5": 0.0,
+          "error_minus_D5_ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "sharp": {
+          "automatic_error": 0.209,
+          "corrupted_decided_automatically": 0.4196,
+          "error_minus_D5": -0.0016,
+          "error_minus_D5_ci95": [
+            -0.0138,
+            0.0125
+          ]
+        },
+        "sim": {
+          "automatic_error": 0.218,
+          "corrupted_decided_automatically": 0.6187,
+          "error_minus_D5": 0.0074,
+          "error_minus_D5_ci95": [
+            -0.0025,
+            0.0162
+          ]
+        },
+        "guard": {
+          "automatic_error": 0.2187,
+          "corrupted_decided_automatically": 0.2536,
+          "error_minus_D5": 0.0081,
+          "error_minus_D5_ci95": [
+            -0.0063,
+            0.0237
+          ]
+        }
+      }
+    },
+    "0.025": {
+      "limits": {
+        "sharp": 0.04979,
+        "raw": 130.87766,
+        "sim": 0.19821
+      },
+      "train_flagged": 0.0492,
+      "clean_dev": {
+        "posts": 2165,
+        "flagged": 0.0476,
+        "error_of_flagged": 0.233,
+        "error_20_budget": {
+          "D5": 0.1796,
+          "sharp": 0.1894,
+          "sim": 0.1894,
+          "guard": 0.1986
+        },
+        "guard_minus_D5": {
+          "difference": 0.0191,
+          "ci95": [
+            0.0098,
+            0.0254
+          ]
+        }
+      },
+      "conditions": {
+        "clean": {
+          "D5": {
+            "flagged": 0.0,
+            "deferral_rate_fixed_threshold": 0.203,
+            "automatic_error_fixed_threshold": 0.1832
+          },
+          "sharp": {
+            "flagged": 0.029,
+            "deferral_rate_fixed_threshold": 0.203,
+            "automatic_error_fixed_threshold": 0.1932
+          },
+          "sim": {
+            "flagged": 0.019,
+            "deferral_rate_fixed_threshold": 0.197,
+            "automatic_error_fixed_threshold": 0.1918
+          },
+          "guard": {
+            "flagged": 0.047,
+            "deferral_rate_fixed_threshold": 0.197,
+            "automatic_error_fixed_threshold": 0.2005
+          }
+        },
+        "resized": {
+          "D5": {
+            "flagged": 0.0,
+            "deferral_rate_fixed_threshold": 0.207,
+            "automatic_error_fixed_threshold": 0.1841
+          },
+          "sharp": {
+            "flagged": 0.029,
+            "deferral_rate_fixed_threshold": 0.202,
+            "automatic_error_fixed_threshold": 0.1942
+          },
+          "sim": {
+            "flagged": 0.021,
+            "deferral_rate_fixed_threshold": 0.199,
+            "automatic_error_fixed_threshold": 0.1923
+          },
+          "guard": {
+            "flagged": 0.049,
+            "deferral_rate_fixed_threshold": 0.201,
+            "automatic_error_fixed_threshold": 0.2003
+          }
+        },
+        "blur_1": {
+          "D5": {
+            "flagged": 0.0,
+            "deferral_rate_fixed_threshold": 0.204,
+            "automatic_error_fixed_threshold": 0.3329
+          },
+          "sharp": {
+            "flagged": 1.0,
+            "deferral_rate_fixed_threshold": 1.0,
+            "automatic_error_fixed_threshold": null
+          },
+          "sim": {
+            "flagged": 0.078,
+            "deferral_rate_fixed_threshold": 0.244,
+            "automatic_error_fixed_threshold": 0.328
+          },
+          "guard": {
+            "flagged": 1.0,
+            "deferral_rate_fixed_threshold": 1.0,
+            "automatic_error_fixed_threshold": null
+          }
+        },
+        "lowres_1": {
+          "D5": {
+            "flagged": 0.0,
+            "deferral_rate_fixed_threshold": 0.204,
+            "automatic_error_fixed_threshold": 0.2312
+          },
+          "sharp": {
+            "flagged": 0.976,
+            "deferral_rate_fixed_threshold": 0.985,
+            "automatic_error_fixed_threshold": 0.4
+          },
+          "sim": {
+            "flagged": 0.068,
+            "deferral_rate_fixed_threshold": 0.225,
+            "automatic_error_fixed_threshold": 0.2361
+          },
+          "guard": {
+            "flagged": 0.978,
+            "deferral_rate_fixed_threshold": 0.986,
+            "automatic_error_fixed_threshold": 0.3571
+          }
+        },
+        "jpeg_1": {
+          "D5": {
+            "flagged": 0.0,
+            "deferral_rate_fixed_threshold": 0.181,
+            "automatic_error_fixed_threshold": 0.1941
+          },
+          "sharp": {
+            "flagged": 0.029,
+            "deferral_rate_fixed_threshold": 0.182,
+            "automatic_error_fixed_threshold": 0.198
+          },
+          "sim": {
+            "flagged": 0.028,
+            "deferral_rate_fixed_threshold": 0.187,
+            "automatic_error_fixed_threshold": 0.198
+          },
+          "guard": {
+            "flagged": 0.057,
+            "deferral_rate_fixed_threshold": 0.186,
+            "automatic_error_fixed_threshold": 0.2064
+          }
+        },
+        "blur_2": {
+          "D5": {
+            "flagged": 0.0,
+            "deferral_rate_fixed_threshold": 0.13,
+            "automatic_error_fixed_threshold": 0.6264
+          },
+          "sharp": {
+            "flagged": 1.0,
+            "deferral_rate_fixed_threshold": 1.0,
+            "automatic_error_fixed_threshold": null
+          },
+          "sim": {
+            "flagged": 0.3,
+            "deferral_rate_fixed_threshold": 0.38,
+            "automatic_error_fixed_threshold": 0.6355
+          },
+          "guard": {
+            "flagged": 1.0,
+            "deferral_rate_fixed_threshold": 1.0,
+            "automatic_error_fixed_threshold": null
+          }
+        },
+        "lowres_2": {
+          "D5": {
+            "flagged": 0.0,
+            "deferral_rate_fixed_threshold": 0.199,
+            "automatic_error_fixed_threshold": 0.437
+          },
+          "sharp": {
+            "flagged": 1.0,
+            "deferral_rate_fixed_threshold": 1.0,
+            "automatic_error_fixed_threshold": null
+          },
+          "sim": {
+            "flagged": 0.15,
+            "deferral_rate_fixed_threshold": 0.297,
+            "automatic_error_fixed_threshold": 0.4253
+          },
+          "guard": {
+            "flagged": 1.0,
+            "deferral_rate_fixed_threshold": 1.0,
+            "automatic_error_fixed_threshold": null
+          }
+        },
+        "jpeg_2": {
+          "D5": {
+            "flagged": 0.0,
+            "deferral_rate_fixed_threshold": 0.184,
+            "automatic_error_fixed_threshold": 0.2047
+          },
+          "sharp": {
+            "flagged": 0.025,
+            "deferral_rate_fixed_threshold": 0.181,
+            "automatic_error_fixed_threshold": 0.2149
+          },
+          "sim": {
+            "flagged": 0.033,
+            "deferral_rate_fixed_threshold": 0.196,
+            "automatic_error_fixed_threshold": 0.2114
+          },
+          "guard": {
+            "flagged": 0.056,
+            "deferral_rate_fixed_threshold": 0.201,
+            "automatic_error_fixed_threshold": 0.214
+          }
+        },
+        "blur_3": {
+          "D5": {
+            "flagged": 0.0,
+            "deferral_rate_fixed_threshold": 0.119,
+            "automatic_error_fixed_threshold": 0.6527
+          },
+          "sharp": {
+            "flagged": 0.999,
+            "deferral_rate_fixed_threshold": 0.999,
+            "automatic_error_fixed_threshold": 0.0
+          },
+          "sim": {
+            "flagged": 0.391,
+            "deferral_rate_fixed_threshold": 0.456,
+            "automatic_error_fixed_threshold": 0.671
+          },
+          "guard": {
+            "flagged": 0.999,
+            "deferral_rate_fixed_threshold": 0.999,
+            "automatic_error_fixed_threshold": 0.0
+          }
+        },
+        "lowres_3": {
+          "D5": {
+            "flagged": 0.0,
+            "deferral_rate_fixed_threshold": 0.15,
+            "automatic_error_fixed_threshold": 0.6118
+          },
+          "sharp": {
+            "flagged": 1.0,
+            "deferral_rate_fixed_threshold": 1.0,
+            "automatic_error_fixed_threshold": null
+          },
+          "sim": {
+            "flagged": 0.315,
+            "deferral_rate_fixed_threshold": 0.407,
+            "automatic_error_fixed_threshold": 0.6088
+          },
+          "guard": {
+            "flagged": 1.0,
+            "deferral_rate_fixed_threshold": 1.0,
+            "automatic_error_fixed_threshold": null
+          }
+        },
+        "jpeg_3": {
+          "D5": {
+            "flagged": 0.0,
+            "deferral_rate_fixed_threshold": 0.229,
+            "automatic_error_fixed_threshold": 0.2451
+          },
+          "sharp": {
+            "flagged": 0.013,
+            "deferral_rate_fixed_threshold": 0.206,
+            "automatic_error_fixed_threshold": 0.2531
+          },
+          "sim": {
+            "flagged": 0.072,
+            "deferral_rate_fixed_threshold": 0.264,
+            "automatic_error_fixed_threshold": 0.2378
+          },
+          "guard": {
+            "flagged": 0.083,
+            "deferral_rate_fixed_threshold": 0.243,
+            "automatic_error_fixed_threshold": 0.2497
+          }
+        },
+        "truncate_50": {
+          "D5": {
+            "flagged": 0.0,
+            "deferral_rate_fixed_threshold": 0.267,
+            "automatic_error_fixed_threshold": 0.3602
+          },
+          "sharp": {
+            "flagged": 0.029,
+            "deferral_rate_fixed_threshold": 0.251,
+            "automatic_error_fixed_threshold": 0.3738
+          },
+          "sim": {
+            "flagged": 0.087,
+            "deferral_rate_fixed_threshold": 0.307,
+            "automatic_error_fixed_threshold": 0.3579
+          },
+          "guard": {
+            "flagged": 0.111,
+            "deferral_rate_fixed_threshold": 0.296,
+            "automatic_error_fixed_threshold": 0.3722
+          }
+        },
+        "truncate_25": {
+          "D5": {
+            "flagged": 0.0,
+            "deferral_rate_fixed_threshold": 0.219,
+            "automatic_error_fixed_threshold": 0.5928
+          },
+          "sharp": {
+            "flagged": 0.029,
+            "deferral_rate_fixed_threshold": 0.209,
+            "automatic_error_fixed_threshold": 0.5954
+          },
+          "sim": {
+            "flagged": 0.265,
+            "deferral_rate_fixed_threshold": 0.419,
+            "automatic_error_fixed_threshold": 0.5783
+          },
+          "guard": {
+            "flagged": 0.291,
+            "deferral_rate_fixed_threshold": 0.418,
+            "automatic_error_fixed_threshold": 0.5842
+          }
+        },
+        "swap_same_event": {
+          "D5": {
+            "flagged": 0.0,
+            "deferral_rate_fixed_threshold": 0.213,
+            "automatic_error_fixed_threshold": 0.2376
+          },
+          "sharp": {
+            "flagged": 0.033,
+            "deferral_rate_fixed_threshold": 0.212,
+            "automatic_error_fixed_threshold": 0.2487
+          },
+          "sim": {
+            "flagged": 0.432,
+            "deferral_rate_fixed_threshold": 0.532,
+            "automatic_error_fixed_threshold": 0.2564
+          },
+          "guard": {
+            "flagged": 0.45,
+            "deferral_rate_fixed_threshold": 0.532,
+            "automatic_error_fixed_threshold": 0.2607
+          }
+        },
+        "swap_other_event": {
+          "D5": {
+            "flagged": 0.0,
+            "deferral_rate_fixed_threshold": 0.208,
+            "automatic_error_fixed_threshold": 0.2348
+          },
+          "sharp": {
+            "flagged": 0.02,
+            "deferral_rate_fixed_threshold": 0.195,
+            "automatic_error_fixed_threshold": 0.241
+          },
+          "sim": {
+            "flagged": 0.662,
+            "deferral_rate_fixed_threshold": 0.722,
+            "automatic_error_fixed_threshold": 0.2374
+          },
+          "guard": {
+            "flagged": 0.669,
+            "deferral_rate_fixed_threshold": 0.715,
+            "automatic_error_fixed_threshold": 0.2351
+          }
+        }
+      },
+      "stream": {
+        "D5": {
+          "automatic_error": 0.2106,
+          "corrupted_decided_automatically": 0.8285,
+          "error_minus_D5": 0.0,
+          "error_minus_D5_ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "sharp": {
+          "automatic_error": 0.2148,
+          "corrupted_decided_automatically": 0.4172,
+          "error_minus_D5": 0.0043,
+          "error_minus_D5_ci95": [
+            -0.0112,
+            0.0188
+          ]
+        },
+        "sim": {
+          "automatic_error": 0.2224,
+          "corrupted_decided_automatically": 0.4889,
+          "error_minus_D5": 0.0118,
+          "error_minus_D5_ci95": [
+            0.0,
+            0.025
+          ]
+        },
+        "guard": {
+          "automatic_error": 0.2326,
+          "corrupted_decided_automatically": 0.2015,
+          "error_minus_D5": 0.022,
+          "error_minus_D5_ci95": [
+            0.0038,
+            0.04
+          ]
+        }
+      }
+    },
+    "0.05": {
+      "limits": {
+        "sharp": 0.07607,
+        "raw": 230.98613,
+        "sim": 0.21317
+      },
+      "train_flagged": 0.0952,
+      "clean_dev": {
+        "posts": 2165,
+        "flagged": 0.0947,
+        "error_of_flagged": 0.2537,
+        "error_20_budget": {
+          "D5": 0.1796,
+          "sharp": 0.1975,
+          "sim": 0.1975,
+          "guard": 0.2148
+        },
+        "guard_minus_D5": {
+          "difference": 0.0352,
+          "ci95": [
+            0.0242,
+            0.0457
+          ]
+        }
+      },
+      "conditions": {
+        "clean": {
+          "D5": {
+            "flagged": 0.0,
+            "deferral_rate_fixed_threshold": 0.203,
+            "automatic_error_fixed_threshold": 0.1832
+          },
+          "sharp": {
+            "flagged": 0.051,
+            "deferral_rate_fixed_threshold": 0.199,
+            "automatic_error_fixed_threshold": 0.1985
+          },
+          "sim": {
+            "flagged": 0.047,
+            "deferral_rate_fixed_threshold": 0.199,
+            "automatic_error_fixed_threshold": 0.2022
+          },
+          "guard": {
+            "flagged": 0.095,
+            "deferral_rate_fixed_threshold": 0.196,
+            "automatic_error_fixed_threshold": 0.2214
+          }
+        },
+        "resized": {
+          "D5": {
+            "flagged": 0.0,
+            "deferral_rate_fixed_threshold": 0.207,
+            "automatic_error_fixed_threshold": 0.1841
+          },
+          "sharp": {
+            "flagged": 0.051,
+            "deferral_rate_fixed_threshold": 0.202,
+            "automatic_error_fixed_threshold": 0.1992
+          },
+          "sim": {
+            "flagged": 0.048,
+            "deferral_rate_fixed_threshold": 0.201,
+            "automatic_error_fixed_threshold": 0.1977
+          },
+          "guard": {
+            "flagged": 0.097,
+            "deferral_rate_fixed_threshold": 0.197,
+            "automatic_error_fixed_threshold": 0.2192
+          }
+        },
+        "blur_1": {
+          "D5": {
+            "flagged": 0.0,
+            "deferral_rate_fixed_threshold": 0.204,
+            "automatic_error_fixed_threshold": 0.3329
+          },
+          "sharp": {
+            "flagged": 1.0,
+            "deferral_rate_fixed_threshold": 1.0,
+            "automatic_error_fixed_threshold": null
+          },
+          "sim": {
+            "flagged": 0.166,
+            "deferral_rate_fixed_threshold": 0.295,
+            "automatic_error_fixed_threshold": 0.3333
+          },
+          "guard": {
+            "flagged": 1.0,
+            "deferral_rate_fixed_threshold": 1.0,
+            "automatic_error_fixed_threshold": null
+          }
+        },
+        "lowres_1": {
+          "D5": {
+            "flagged": 0.0,
+            "deferral_rate_fixed_threshold": 0.204,
+            "automatic_error_fixed_threshold": 0.2312
+          },
+          "sharp": {
+            "flagged": 0.997,
+            "deferral_rate_fixed_threshold": 0.997,
+            "automatic_error_fixed_threshold": 0.0
+          },
+          "sim": {
+            "flagged": 0.125,
+            "deferral_rate_fixed_threshold": 0.255,
+            "automatic_error_fixed_threshold": 0.2403
+          },
+          "guard": {
+            "flagged": 0.998,
+            "deferral_rate_fixed_threshold": 0.998,
+            "automatic_error_fixed_threshold": 0.0
+          }
+        },
+        "jpeg_1": {
+          "D5": {
+            "flagged": 0.0,
+            "deferral_rate_fixed_threshold": 0.181,
+            "automatic_error_fixed_threshold": 0.1941
+          },
+          "sharp": {
+            "flagged": 0.054,
+            "deferral_rate_fixed_threshold": 0.182,
+            "automatic_error_fixed_threshold": 0.209
+          },
+          "sim": {
+            "flagged": 0.057,
+            "deferral_rate_fixed_threshold": 0.19,
+            "automatic_error_fixed_threshold": 0.2025
+          },
+          "guard": {
+            "flagged": 0.107,
+            "deferral_rate_fixed_threshold": 0.201,
+            "automatic_error_fixed_threshold": 0.2153
+          }
+        },
+        "blur_2": {
+          "D5": {
+            "flagged": 0.0,
+            "deferral_rate_fixed_threshold": 0.13,
+            "automatic_error_fixed_threshold": 0.6264
+          },
+          "sharp": {
+            "flagged": 1.0,
+            "deferral_rate_fixed_threshold": 1.0,
+            "automatic_error_fixed_threshold": null
+          },
+          "sim": {
+            "flagged": 0.503,
+            "deferral_rate_fixed_threshold": 0.55,
+            "automatic_error_fixed_threshold": 0.6178
+          },
+          "guard": {
+            "flagged": 1.0,
+            "deferral_rate_fixed_threshold": 1.0,
+            "automatic_error_fixed_threshold": null
+          }
+        },
+        "lowres_2": {
+          "D5": {
+            "flagged": 0.0,
+            "deferral_rate_fixed_threshold": 0.199,
+            "automatic_error_fixed_threshold": 0.437
+          },
+          "sharp": {
+            "flagged": 1.0,
+            "deferral_rate_fixed_threshold": 1.0,
+            "automatic_error_fixed_threshold": null
+          },
+          "sim": {
+            "flagged": 0.297,
+            "deferral_rate_fixed_threshold": 0.398,
+            "automatic_error_fixed_threshold": 0.4236
+          },
+          "guard": {
+            "flagged": 1.0,
+            "deferral_rate_fixed_threshold": 1.0,
+            "automatic_error_fixed_threshold": null
+          }
+        },
+        "jpeg_2": {
+          "D5": {
+            "flagged": 0.0,
+            "deferral_rate_fixed_threshold": 0.184,
+            "automatic_error_fixed_threshold": 0.2047
+          },
+          "sharp": {
+            "flagged": 0.054,
+            "deferral_rate_fixed_threshold": 0.192,
+            "automatic_error_fixed_threshold": 0.2153
+          },
+          "sim": {
+            "flagged": 0.071,
+            "deferral_rate_fixed_threshold": 0.215,
+            "automatic_error_fixed_threshold": 0.2089
+          },
+          "guard": {
+            "flagged": 0.117,
+            "deferral_rate_fixed_threshold": 0.209,
+            "automatic_error_fixed_threshold": 0.2225
+          }
+        },
+        "blur_3": {
+          "D5": {
+            "flagged": 0.0,
+            "deferral_rate_fixed_threshold": 0.119,
+            "automatic_error_fixed_threshold": 0.6527
+          },
+          "sharp": {
+            "flagged": 1.0,
+            "deferral_rate_fixed_threshold": 1.0,
+            "automatic_error_fixed_threshold": null
+          },
+          "sim": {
+            "flagged": 0.625,
+            "deferral_rate_fixed_threshold": 0.656,
+            "automatic_error_fixed_threshold": 0.6686
+          },
+          "guard": {
+            "flagged": 1.0,
+            "deferral_rate_fixed_threshold": 1.0,
+            "automatic_error_fixed_threshold": null
+          }
+        },
+        "lowres_3": {
+          "D5": {
+            "flagged": 0.0,
+            "deferral_rate_fixed_threshold": 0.15,
+            "automatic_error_fixed_threshold": 0.6118
+          },
+          "sharp": {
+            "flagged": 1.0,
+            "deferral_rate_fixed_threshold": 1.0,
+            "automatic_error_fixed_threshold": null
+          },
+          "sim": {
+            "flagged": 0.548,
+            "deferral_rate_fixed_threshold": 0.593,
+            "automatic_error_fixed_threshold": 0.5946
+          },
+          "guard": {
+            "flagged": 1.0,
+            "deferral_rate_fixed_threshold": 1.0,
+            "automatic_error_fixed_threshold": null
+          }
+        },
+        "jpeg_3": {
+          "D5": {
+            "flagged": 0.0,
+            "deferral_rate_fixed_threshold": 0.229,
+            "automatic_error_fixed_threshold": 0.2451
+          },
+          "sharp": {
+            "flagged": 0.043,
+            "deferral_rate_fixed_threshold": 0.206,
+            "automatic_error_fixed_threshold": 0.2569
+          },
+          "sim": {
+            "flagged": 0.133,
+            "deferral_rate_fixed_threshold": 0.278,
+            "automatic_error_fixed_threshold": 0.241
+          },
+          "guard": {
+            "flagged": 0.167,
+            "deferral_rate_fixed_threshold": 0.267,
+            "automatic_error_fixed_threshold": 0.2497
+          }
+        },
+        "truncate_50": {
+          "D5": {
+            "flagged": 0.0,
+            "deferral_rate_fixed_threshold": 0.267,
+            "automatic_error_fixed_threshold": 0.3602
+          },
+          "sharp": {
+            "flagged": 0.051,
+            "deferral_rate_fixed_threshold": 0.246,
+            "automatic_error_fixed_threshold": 0.3793
+          },
+          "sim": {
+            "flagged": 0.158,
+            "deferral_rate_fixed_threshold": 0.341,
+            "automatic_error_fixed_threshold": 0.349
+          },
+          "guard": {
+            "flagged": 0.2,
+            "deferral_rate_fixed_threshold": 0.332,
+            "automatic_error_fixed_threshold": 0.3638
+          }
+        },
+        "truncate_25": {
+          "D5": {
+            "flagged": 0.0,
+            "deferral_rate_fixed_threshold": 0.219,
+            "automatic_error_fixed_threshold": 0.5928
+          },
+          "sharp": {
+            "flagged": 0.051,
+            "deferral_rate_fixed_threshold": 0.203,
+            "automatic_error_fixed_threshold": 0.6035
+          },
+          "sim": {
+            "flagged": 0.43,
+            "deferral_rate_fixed_threshold": 0.54,
+            "automatic_error_fixed_threshold": 0.5478
+          },
+          "guard": {
+            "flagged": 0.455,
+            "deferral_rate_fixed_threshold": 0.527,
+            "automatic_error_fixed_threshold": 0.5624
+          }
+        },
+        "swap_same_event": {
+          "D5": {
+            "flagged": 0.0,
+            "deferral_rate_fixed_threshold": 0.213,
+            "automatic_error_fixed_threshold": 0.2376
+          },
+          "sharp": {
+            "flagged": 0.059,
+            "deferral_rate_fixed_threshold": 0.216,
+            "automatic_error_fixed_threshold": 0.2564
+          },
+          "sim": {
+            "flagged": 0.544,
+            "deferral_rate_fixed_threshold": 0.608,
+            "automatic_error_fixed_threshold": 0.2577
+          },
+          "guard": {
+            "flagged": 0.575,
+            "deferral_rate_fixed_threshold": 0.615,
+            "automatic_error_fixed_threshold": 0.2857
+          }
+        },
+        "swap_other_event": {
+          "D5": {
+            "flagged": 0.0,
+            "deferral_rate_fixed_threshold": 0.208,
+            "automatic_error_fixed_threshold": 0.2348
+          },
+          "sharp": {
+            "flagged": 0.043,
+            "deferral_rate_fixed_threshold": 0.196,
+            "automatic_error_fixed_threshold": 0.2488
+          },
+          "sim": {
+            "flagged": 0.764,
+            "deferral_rate_fixed_threshold": 0.802,
+            "automatic_error_fixed_threshold": 0.2374
+          },
+          "guard": {
+            "flagged": 0.779,
+            "deferral_rate_fixed_threshold": 0.804,
+            "automatic_error_fixed_threshold": 0.2449
+          }
+        }
+      },
+      "stream": {
+        "D5": {
+          "automatic_error": 0.2106,
+          "corrupted_decided_automatically": 0.8285,
+          "error_minus_D5": 0.0,
+          "error_minus_D5_ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "sharp": {
+          "automatic_error": 0.2216,
+          "corrupted_decided_automatically": 0.4133,
+          "error_minus_D5": 0.0111,
+          "error_minus_D5_ci95": [
+            -0.0063,
+            0.0275
+          ]
+        },
+        "sim": {
+          "automatic_error": 0.2373,
+          "corrupted_decided_automatically": 0.3504,
+          "error_minus_D5": 0.0267,
+          "error_minus_D5_ci95": [
+            0.01,
+            0.0437
+          ]
+        },
+        "guard": {
+          "automatic_error": 0.2515,
+          "corrupted_decided_automatically": 0.1548,
+          "error_minus_D5": 0.0409,
+          "error_minus_D5_ci95": [
+            0.02,
+            0.0625
+          ]
+        }
+      }
+    }
+  },
+  "flagged_by_unseen_event": {
+    "california_wildfires": {
+      "posts": 202,
+      "sharp": 0.1238,
+      "sim": 0.0446,
+      "guard": 0.1634
+    },
+    "hurricane_harvey": {
+      "posts": 566,
+      "sharp": 0.053,
+      "sim": 0.0601,
+      "guard": 0.1095
+    },
+    "hurricane_irma": {
+      "posts": 519,
+      "sharp": 0.0424,
+      "sim": 0.0405,
+      "guard": 0.0809
+    },
+    "hurricane_maria": {
+      "posts": 538,
+      "sharp": 0.0409,
+      "sim": 0.0483,
+      "guard": 0.0874
+    },
+    "iraq_iran_earthquake": {
+      "posts": 63,
+      "sharp": 0.0317,
+      "sim": 0.0,
+      "guard": 0.0317
+    },
+    "mexico_earthquake": {
+      "posts": 170,
+      "sharp": 0.0471,
+      "sim": 0.0235,
+      "guard": 0.0647
+    },
+    "srilanka_floods": {
+      "posts": 107,
+      "sharp": 0.028,
+      "sim": 0.0561,
+      "guard": 0.0841
+    }
+  },
+  "decision": {
+    "clean_price_ok": false,
+    "stream_gain_ok": false,
+    "accepted": false
+  }
+}

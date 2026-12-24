@@ -1,0 +1,523 @@
+{
+  "split": "dev",
+  "posts": 2165,
+  "disagreements": 641,
+  "base_tau": 0.5,
+  "base_error": 0.2633,
+  "oof_error": 0.2789,
+  "temperature": 0.836,
+  "gates": {
+    "D4": {
+      "setting": [
+        "lr",
+        1.0
+      ],
+      "cv_log_loss": 0.4961,
+      "cv_auroc": 0.7688
+    },
+    "D5": {
+      "setting": [
+        "lr",
+        0.01
+      ],
+      "cv_log_loss": 0.4867,
+      "cv_auroc": 0.7813
+    },
+    "D6_no_R_js": {
+      "setting": [
+        "lr",
+        0.1
+      ],
+      "cv_log_loss": 0.4867,
+      "cv_auroc": 0.781
+    },
+    "D6_no_R_clip": {
+      "setting": [
+        "lr",
+        0.01
+      ],
+      "cv_log_loss": 0.4866,
+      "cv_auroc": 0.7814
+    },
+    "D6_no_R_states": {
+      "setting": [
+        "lr",
+        0.1
+      ],
+      "cv_log_loss": 0.4883,
+      "cv_auroc": 0.7791
+    },
+    "D6_no_R_product": {
+      "setting": [
+        "gbm",
+        8
+      ],
+      "cv_log_loss": 0.4887,
+      "cv_auroc": 0.779
+    },
+    "D6_only_R_states": {
+      "setting": [
+        "gbm",
+        4
+      ],
+      "cv_log_loss": 0.4892,
+      "cv_auroc": 0.7779
+    }
+  },
+  "methods": {
+    "D0": {
+      "selective_error": {
+        "0.1": 0.2633,
+        "0.2": 0.2633,
+        "0.3": 0.2633
+      },
+      "aurc": 0.2633
+    },
+    "D7": {
+      "selective_error": {
+        "0.1": 0.1816,
+        "0.2": 0.0791,
+        "0.3": 0.0
+      },
+      "aurc": 0.0382
+    },
+    "D1": {
+      "selective_error": {
+        "0.1": 0.2227,
+        "0.2": 0.1911,
+        "0.3": 0.1604
+      },
+      "aurc": 0.1139,
+      "error_auroc": 0.7753,
+      "seed_sd_at_20": null,
+      "deferred_share_of_disagreements_at_20": 0.2605,
+      "missed_informative_at_20": 86.0
+    },
+    "D2": {
+      "selective_error": {
+        "0.1": 0.2252,
+        "0.2": 0.1946,
+        "0.3": 0.1617
+      },
+      "aurc": 0.1151,
+      "error_auroc": 0.7717,
+      "seed_sd_at_20": null,
+      "deferred_share_of_disagreements_at_20": 0.2449,
+      "missed_informative_at_20": 91.0
+    },
+    "D3": {
+      "selective_error": {
+        "0.1": 0.273,
+        "0.2": 0.2552,
+        "0.3": 0.2264
+      },
+      "aurc": 0.1885,
+      "error_auroc": 0.6161,
+      "seed_sd_at_20": null,
+      "deferred_share_of_disagreements_at_20": 0.4696,
+      "missed_informative_at_20": 123.0
+    },
+    "D4": {
+      "selective_error": {
+        "0.1": 0.2211,
+        "0.2": 0.19,
+        "0.3": 0.1584
+      },
+      "aurc": 0.1114,
+      "error_auroc": 0.7816,
+      "seed_sd_at_20": null,
+      "deferred_share_of_disagreements_at_20": 0.2512,
+      "missed_informative_at_20": 73.0
+    },
+    "D5": {
+      "selective_error": {
+        "0.1": 0.2206,
+        "0.2": 0.1796,
+        "0.3": 0.1505
+      },
+      "aurc": 0.11,
+      "error_auroc": 0.7895,
+      "seed_sd_at_20": null,
+      "deferred_share_of_disagreements_at_20": 0.2699,
+      "missed_informative_at_20": 64.0
+    },
+    "D6_no_R_js": {
+      "selective_error": {
+        "0.1": 0.2211,
+        "0.2": 0.1773,
+        "0.3": 0.1512
+      },
+      "aurc": 0.1097,
+      "error_auroc": 0.7903,
+      "seed_sd_at_20": null,
+      "deferred_share_of_disagreements_at_20": 0.2668,
+      "missed_informative_at_20": 63.0
+    },
+    "D6_no_R_clip": {
+      "selective_error": {
+        "0.1": 0.2206,
+        "0.2": 0.1801,
+        "0.3": 0.1505
+      },
+      "aurc": 0.11,
+      "error_auroc": 0.7895,
+      "seed_sd_at_20": null,
+      "deferred_share_of_disagreements_at_20": 0.2699,
+      "missed_informative_at_20": 64.0
+    },
+    "D6_no_R_states": {
+      "selective_error": {
+        "0.1": 0.2258,
+        "0.2": 0.1836,
+        "0.3": 0.1538
+      },
+      "aurc": 0.1111,
+      "error_auroc": 0.7847,
+      "seed_sd_at_20": null,
+      "deferred_share_of_disagreements_at_20": 0.2574,
+      "missed_informative_at_20": 62.0
+    },
+    "D6_no_R_product": {
+      "selective_error": {
+        "0.1": 0.2189,
+        "0.2": 0.1833,
+        "0.3": 0.1525
+      },
+      "aurc": 0.111,
+      "error_auroc": 0.7878,
+      "seed_sd_at_20": 0.001,
+      "deferred_share_of_disagreements_at_20": 0.2802,
+      "missed_informative_at_20": 72.0
+    },
+    "D6_only_R_states": {
+      "selective_error": {
+        "0.1": 0.2189,
+        "0.2": 0.1829,
+        "0.3": 0.1527
+      },
+      "aurc": 0.1097,
+      "error_auroc": 0.7893,
+      "seed_sd_at_20": 0.0013,
+      "deferred_share_of_disagreements_at_20": 0.2877,
+      "missed_informative_at_20": 68.8
+    }
+  },
+  "comparisons": {
+    "D5 - D4": {
+      "0.1": {
+        "difference": -0.0005,
+        "ci95": [
+          -0.0056,
+          0.0041
+        ]
+      },
+      "0.2": {
+        "difference": -0.0104,
+        "ci95": [
+          -0.0167,
+          -0.0023
+        ]
+      },
+      "0.3": {
+        "difference": -0.0079,
+        "ci95": [
+          -0.0158,
+          0.0026
+        ]
+      },
+      "aurc": {
+        "difference": -0.0014,
+        "ci95": [
+          -0.0047,
+          0.0017
+        ]
+      }
+    },
+    "D5 - D1": {
+      "0.1": {
+        "difference": -0.0021,
+        "ci95": [
+          -0.0087,
+          0.0041
+        ]
+      },
+      "0.2": {
+        "difference": -0.0115,
+        "ci95": [
+          -0.0202,
+          -0.0035
+        ]
+      },
+      "0.3": {
+        "difference": -0.0099,
+        "ci95": [
+          -0.0211,
+          -0.0007
+        ]
+      },
+      "aurc": {
+        "difference": -0.0039,
+        "ci95": [
+          -0.008,
+          0.0003
+        ]
+      }
+    },
+    "D5 - D2": {
+      "0.1": {
+        "difference": -0.0046,
+        "ci95": [
+          -0.0108,
+          0.0015
+        ]
+      },
+      "0.2": {
+        "difference": -0.015,
+        "ci95": [
+          -0.0237,
+          -0.0052
+        ]
+      },
+      "0.3": {
+        "difference": -0.0112,
+        "ci95": [
+          -0.0218,
+          0.0013
+        ]
+      },
+      "aurc": {
+        "difference": -0.0051,
+        "ci95": [
+          -0.0097,
+          -0.0008
+        ]
+      }
+    },
+    "D5 - D3": {
+      "0.1": {
+        "difference": -0.0523,
+        "ci95": [
+          -0.0622,
+          -0.043
+        ]
+      },
+      "0.2": {
+        "difference": -0.0756,
+        "ci95": [
+          -0.0911,
+          -0.0606
+        ]
+      },
+      "0.3": {
+        "difference": -0.0759,
+        "ci95": [
+          -0.0929,
+          -0.058
+        ]
+      },
+      "aurc": {
+        "difference": -0.0785,
+        "ci95": [
+          -0.0941,
+          -0.064
+        ]
+      }
+    },
+    "D5 - D6_no_R_js": {
+      "0.1": {
+        "difference": -0.0005,
+        "ci95": [
+          -0.0036,
+          0.0015
+        ]
+      },
+      "0.2": {
+        "difference": 0.0023,
+        "ci95": [
+          -0.0017,
+          0.004
+        ]
+      },
+      "0.3": {
+        "difference": -0.0007,
+        "ci95": [
+          -0.0033,
+          0.0033
+        ]
+      },
+      "aurc": {
+        "difference": 0.0003,
+        "ci95": [
+          -0.0,
+          0.0007
+        ]
+      }
+    },
+    "D5 - D6_no_R_clip": {
+      "0.1": {
+        "difference": 0.0,
+        "ci95": [
+          -0.001,
+          0.001
+        ]
+      },
+      "0.2": {
+        "difference": -0.0006,
+        "ci95": [
+          -0.0012,
+          0.0012
+        ]
+      },
+      "0.3": {
+        "difference": 0.0,
+        "ci95": [
+          -0.0013,
+          0.002
+        ]
+      },
+      "aurc": {
+        "difference": -0.0,
+        "ci95": [
+          -0.0001,
+          0.0001
+        ]
+      }
+    },
+    "D5 - D6_no_R_states": {
+      "0.1": {
+        "difference": -0.0051,
+        "ci95": [
+          -0.0082,
+          -0.001
+        ]
+      },
+      "0.2": {
+        "difference": -0.004,
+        "ci95": [
+          -0.0092,
+          0.0
+        ]
+      },
+      "0.3": {
+        "difference": -0.0033,
+        "ci95": [
+          -0.0086,
+          0.0033
+        ]
+      },
+      "aurc": {
+        "difference": -0.0011,
+        "ci95": [
+          -0.0027,
+          0.0003
+        ]
+      }
+    },
+    "D5 - D6_no_R_product": {
+      "0.1": {
+        "difference": 0.0017,
+        "ci95": [
+          -0.0036,
+          0.0069
+        ]
+      },
+      "0.2": {
+        "difference": -0.0037,
+        "ci95": [
+          -0.0096,
+          0.0037
+        ]
+      },
+      "0.3": {
+        "difference": -0.002,
+        "ci95": [
+          -0.0082,
+          0.0056
+        ]
+      },
+      "aurc": {
+        "difference": -0.001,
+        "ci95": [
+          -0.0038,
+          0.0017
+        ]
+      }
+    },
+    "D5 - D6_only_R_states": {
+      "0.1": {
+        "difference": 0.0017,
+        "ci95": [
+          -0.0031,
+          0.0071
+        ]
+      },
+      "0.2": {
+        "difference": -0.0033,
+        "ci95": [
+          -0.0096,
+          0.0038
+        ]
+      },
+      "0.3": {
+        "difference": -0.0022,
+        "ci95": [
+          -0.0107,
+          0.0054
+        ]
+      },
+      "aurc": {
+        "difference": 0.0003,
+        "ci95": [
+          -0.0022,
+          0.0027
+        ]
+      }
+    },
+    "D4 - D1": {
+      "0.1": {
+        "difference": -0.0015,
+        "ci95": [
+          -0.0072,
+          0.0036
+        ]
+      },
+      "0.2": {
+        "difference": -0.0012,
+        "ci95": [
+          -0.0104,
+          0.0058
+        ]
+      },
+      "0.3": {
+        "difference": -0.002,
+        "ci95": [
+          -0.0125,
+          0.0046
+        ]
+      },
+      "aurc": {
+        "difference": -0.0025,
+        "ci95": [
+          -0.0046,
+          -0.0004
+        ]
+      }
+    }
+  },
+  "H1": {
+    "budget": 0.2,
+    "difference": -0.0104,
+    "ci95": [
+      -0.0167,
+      -0.0023
+    ],
+    "required_difference": -0.01
+  },
+  "H3_disagree_minus_agree": {
+    "difference": 0.01,
+    "ci95": [
+      -0.008,
+      0.0301
+    ]
+  }
+}

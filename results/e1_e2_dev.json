@@ -1,0 +1,794 @@
+{
+  "train_posts": 13001,
+  "dev_posts": 2165,
+  "dev_disagreements": 641,
+  "seeds": [
+    13,
+    29,
+    47,
+    71,
+    97
+  ],
+  "models": {
+    "majority": {
+      "accuracy": {
+        "mean": 0.4697,
+        "sd": null
+      },
+      "macro_f1": {
+        "mean": 0.1598,
+        "sd": null
+      },
+      "f1": {
+        "both": {
+          "mean": 0.6392,
+          "sd": null
+        },
+        "text_only": {
+          "mean": 0.0,
+          "sd": null
+        },
+        "image_only": {
+          "mean": 0.0,
+          "sd": null
+        },
+        "neither": {
+          "mean": 0.0,
+          "sd": null
+        }
+      },
+      "log_loss": {
+        "mean": 1.1884,
+        "sd": null
+      },
+      "selective_error_by_budget": {
+        "10": {
+          "mean": 0.5274,
+          "sd": null
+        },
+        "20": {
+          "mean": 0.5248,
+          "sd": null
+        },
+        "30": {
+          "mean": 0.5327,
+          "sd": null
+        }
+      },
+      "aurc": {
+        "mean": 0.5331,
+        "sd": null
+      },
+      "accuracy_agree": 0.6673,
+      "accuracy_disagree": 0.0,
+      "confusion_mean": [
+        [
+          1017.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          535.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          106.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          507.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    "independent_product": {
+      "accuracy": {
+        "mean": 0.7275,
+        "sd": null
+      },
+      "macro_f1": {
+        "mean": 0.6098,
+        "sd": null
+      },
+      "f1": {
+        "both": {
+          "mean": 0.8453,
+          "sd": null
+        },
+        "text_only": {
+          "mean": 0.6371,
+          "sd": null
+        },
+        "image_only": {
+          "mean": 0.2902,
+          "sd": null
+        },
+        "neither": {
+          "mean": 0.6667,
+          "sd": null
+        }
+      },
+      "log_loss": {
+        "mean": 0.6731,
+        "sd": null
+      },
+      "selective_error_by_budget": {
+        "10": {
+          "mean": 0.2268,
+          "sd": null
+        },
+        "20": {
+          "mean": 0.198,
+          "sd": null
+        },
+        "30": {
+          "mean": 0.1644,
+          "sd": null
+        }
+      },
+      "aurc": {
+        "mean": 0.1168,
+        "sd": null
+      },
+      "accuracy_agree": 0.7703,
+      "accuracy_disagree": 0.6256,
+      "confusion_mean": [
+        [
+          877.0,
+          100.0,
+          28.0,
+          12.0
+        ],
+        [
+          86.0,
+          373.0,
+          9.0,
+          67.0
+        ],
+        [
+          63.0,
+          7.0,
+          28.0,
+          8.0
+        ],
+        [
+          32.0,
+          156.0,
+          22.0,
+          297.0
+        ]
+      ],
+      "cv_macro_f1": 0.6082
+    },
+    "lr_text": {
+      "accuracy": {
+        "mean": 0.6374,
+        "sd": null
+      },
+      "macro_f1": {
+        "mean": 0.4437,
+        "sd": null
+      },
+      "f1": {
+        "both": {
+          "mean": 0.7523,
+          "sd": null
+        },
+        "text_only": {
+          "mean": 0.3586,
+          "sd": null
+        },
+        "image_only": {
+          "mean": 0.0,
+          "sd": null
+        },
+        "neither": {
+          "mean": 0.6641,
+          "sd": null
+        }
+      },
+      "log_loss": {
+        "mean": 0.8837,
+        "sd": null
+      },
+      "selective_error_by_budget": {
+        "10": {
+          "mean": 0.334,
+          "sd": null
+        },
+        "20": {
+          "mean": 0.3095,
+          "sd": null
+        },
+        "30": {
+          "mean": 0.2825,
+          "sd": null
+        }
+      },
+      "aurc": {
+        "mean": 0.2135,
+        "sd": null
+      },
+      "accuracy_agree": 0.8077,
+      "accuracy_disagree": 0.2324,
+      "confusion_mean": [
+        [
+          890.0,
+          74.0,
+          0.0,
+          53.0
+        ],
+        [
+          295.0,
+          149.0,
+          0.0,
+          91.0
+        ],
+        [
+          61.0,
+          10.0,
+          0.0,
+          35.0
+        ],
+        [
+          103.0,
+          63.0,
+          0.0,
+          341.0
+        ]
+      ],
+      "cv_macro_f1": 0.4377
+    },
+    "lr_image": {
+      "accuracy": {
+        "mean": 0.6873,
+        "sd": null
+      },
+      "macro_f1": {
+        "mean": 0.4866,
+        "sd": null
+      },
+      "f1": {
+        "both": {
+          "mean": 0.8446,
+          "sd": null
+        },
+        "text_only": {
+          "mean": 0.5314,
+          "sd": null
+        },
+        "image_only": {
+          "mean": 0.0,
+          "sd": null
+        },
+        "neither": {
+          "mean": 0.5703,
+          "sd": null
+        }
+      },
+      "log_loss": {
+        "mean": 0.75,
+        "sd": null
+      },
+      "selective_error_by_budget": {
+        "10": {
+          "mean": 0.2817,
+          "sd": null
+        },
+        "20": {
+          "mean": 0.2552,
+          "sd": null
+        },
+        "30": {
+          "mean": 0.2231,
+          "sd": null
+        }
+      },
+      "aurc": {
+        "mean": 0.1619,
+        "sd": null
+      },
+      "accuracy_agree": 0.7986,
+      "accuracy_disagree": 0.4228,
+      "confusion_mean": [
+        [
+          935.0,
+          50.0,
+          1.0,
+          31.0
+        ],
+        [
+          105.0,
+          271.0,
+          0.0,
+          159.0
+        ],
+        [
+          90.0,
+          6.0,
+          0.0,
+          10.0
+        ],
+        [
+          67.0,
+          158.0,
+          0.0,
+          282.0
+        ]
+      ],
+      "cv_macro_f1": 0.4863
+    },
+    "lr_joint": {
+      "accuracy": {
+        "mean": 0.74,
+        "sd": null
+      },
+      "macro_f1": {
+        "mean": 0.5612,
+        "sd": null
+      },
+      "f1": {
+        "both": {
+          "mean": 0.8482,
+          "sd": null
+        },
+        "text_only": {
+          "mean": 0.6255,
+          "sd": null
+        },
+        "image_only": {
+          "mean": 0.069,
+          "sd": null
+        },
+        "neither": {
+          "mean": 0.7023,
+          "sd": null
+        }
+      },
+      "log_loss": {
+        "mean": 0.6455,
+        "sd": null
+      },
+      "selective_error_by_budget": {
+        "10": {
+          "mean": 0.2186,
+          "sd": null
+        },
+        "20": {
+          "mean": 0.1876,
+          "sd": null
+        },
+        "30": {
+          "mean": 0.1551,
+          "sd": null
+        }
+      },
+      "aurc": {
+        "mean": 0.1089,
+        "sd": null
+      },
+      "accuracy_agree": 0.836,
+      "accuracy_disagree": 0.5117,
+      "confusion_mean": [
+        [
+          919.0,
+          63.0,
+          4.0,
+          31.0
+        ],
+        [
+          108.0,
+          324.0,
+          0.0,
+          103.0
+        ],
+        [
+          83.0,
+          4.0,
+          4.0,
+          15.0
+        ],
+        [
+          40.0,
+          110.0,
+          2.0,
+          355.0
+        ]
+      ],
+      "cv_macro_f1": 0.5539
+    },
+    "mlp_text": {
+      "accuracy": {
+        "mean": 0.6404,
+        "sd": 0.0041
+      },
+      "macro_f1": {
+        "mean": 0.452,
+        "sd": 0.007
+      },
+      "f1": {
+        "both": {
+          "mean": 0.7516,
+          "sd": 0.0036
+        },
+        "text_only": {
+          "mean": 0.3874,
+          "sd": 0.0193
+        },
+        "image_only": {
+          "mean": 0.0037,
+          "sd": 0.0083
+        },
+        "neither": {
+          "mean": 0.6655,
+          "sd": 0.0053
+        }
+      },
+      "log_loss": {
+        "mean": 0.8746,
+        "sd": 0.003
+      },
+      "selective_error_by_budget": {
+        "10": {
+          "mean": 0.3338,
+          "sd": 0.0041
+        },
+        "20": {
+          "mean": 0.3087,
+          "sd": 0.0019
+        },
+        "30": {
+          "mean": 0.2796,
+          "sd": 0.0031
+        }
+      },
+      "aurc": {
+        "mean": 0.209,
+        "sd": 0.0008
+      },
+      "accuracy_agree": 0.799,
+      "accuracy_disagree": 0.2633,
+      "confusion_mean": [
+        [
+          885.4,
+          86.0,
+          0.0,
+          45.6
+        ],
+        [
+          285.6,
+          168.6,
+          0.0,
+          80.8
+        ],
+        [
+          62.6,
+          10.4,
+          0.2,
+          32.8
+        ],
+        [
+          105.4,
+          69.2,
+          0.2,
+          332.2
+        ]
+      ],
+      "cv_macro_f1": 0.4412
+    },
+    "mlp_image": {
+      "accuracy": {
+        "mean": 0.6876,
+        "sd": 0.0038
+      },
+      "macro_f1": {
+        "mean": 0.4878,
+        "sd": 0.0036
+      },
+      "f1": {
+        "both": {
+          "mean": 0.8435,
+          "sd": 0.0013
+        },
+        "text_only": {
+          "mean": 0.5358,
+          "sd": 0.0095
+        },
+        "image_only": {
+          "mean": 0.0,
+          "sd": 0.0
+        },
+        "neither": {
+          "mean": 0.5718,
+          "sd": 0.0165
+        }
+      },
+      "log_loss": {
+        "mean": 0.7362,
+        "sd": 0.0021
+      },
+      "selective_error_by_budget": {
+        "10": {
+          "mean": 0.2781,
+          "sd": 0.0041
+        },
+        "20": {
+          "mean": 0.252,
+          "sd": 0.0046
+        },
+        "30": {
+          "mean": 0.2243,
+          "sd": 0.0023
+        }
+      },
+      "aurc": {
+        "mean": 0.1589,
+        "sd": 0.0014
+      },
+      "accuracy_agree": 0.7946,
+      "accuracy_disagree": 0.4331,
+      "confusion_mean": [
+        [
+          929.4,
+          54.8,
+          0.0,
+          32.8
+        ],
+        [
+          103.6,
+          277.6,
+          0.0,
+          153.8
+        ],
+        [
+          89.4,
+          7.4,
+          0.0,
+          9.2
+        ],
+        [
+          64.4,
+          161.0,
+          0.0,
+          281.6
+        ]
+      ],
+      "cv_macro_f1": 0.4882
+    },
+    "mlp_joint": {
+      "accuracy": {
+        "mean": 0.741,
+        "sd": 0.0023
+      },
+      "macro_f1": {
+        "mean": 0.5564,
+        "sd": 0.0126
+      },
+      "f1": {
+        "both": {
+          "mean": 0.8505,
+          "sd": 0.0015
+        },
+        "text_only": {
+          "mean": 0.6288,
+          "sd": 0.0114
+        },
+        "image_only": {
+          "mean": 0.0484,
+          "sd": 0.0434
+        },
+        "neither": {
+          "mean": 0.6979,
+          "sd": 0.009
+        }
+      },
+      "log_loss": {
+        "mean": 0.646,
+        "sd": 0.0045
+      },
+      "selective_error_by_budget": {
+        "10": {
+          "mean": 0.2226,
+          "sd": 0.003
+        },
+        "20": {
+          "mean": 0.1874,
+          "sd": 0.0019
+        },
+        "30": {
+          "mean": 0.1574,
+          "sd": 0.0025
+        }
+      },
+      "aurc": {
+        "mean": 0.1111,
+        "sd": 0.0004
+      },
+      "accuracy_agree": 0.8346,
+      "accuracy_disagree": 0.5183,
+      "confusion_mean": [
+        [
+          921.4,
+          64.8,
+          2.2,
+          28.6
+        ],
+        [
+          101.2,
+          329.4,
+          0.2,
+          104.2
+        ],
+        [
+          83.4,
+          5.8,
+          2.8,
+          14.0
+        ],
+        [
+          43.8,
+          112.2,
+          0.4,
+          350.6
+        ]
+      ],
+      "cv_macro_f1": 0.5445
+    }
+  },
+  "dev_differences": {
+    "mlp_joint - mlp_text": {
+      "macro_f1": {
+        "difference": 0.1044,
+        "ci95": [
+          0.0876,
+          0.1206
+        ]
+      },
+      "accuracy": {
+        "difference": 0.1006,
+        "ci95": [
+          0.0842,
+          0.116
+        ]
+      }
+    },
+    "mlp_joint - mlp_image": {
+      "macro_f1": {
+        "difference": 0.0686,
+        "ci95": [
+          0.0536,
+          0.0851
+        ]
+      },
+      "accuracy": {
+        "difference": 0.0534,
+        "ci95": [
+          0.0398,
+          0.0673
+        ]
+      }
+    },
+    "lr_joint - lr_text": {
+      "macro_f1": {
+        "difference": 0.1175,
+        "ci95": [
+          0.0957,
+          0.1412
+        ]
+      },
+      "accuracy": {
+        "difference": 0.1026,
+        "ci95": [
+          0.0842,
+          0.1203
+        ]
+      }
+    },
+    "lr_joint - lr_image": {
+      "macro_f1": {
+        "difference": 0.0746,
+        "ci95": [
+          0.053,
+          0.0984
+        ]
+      },
+      "accuracy": {
+        "difference": 0.0527,
+        "ci95": [
+          0.0374,
+          0.0679
+        ]
+      }
+    },
+    "mlp_joint - lr_joint": {
+      "macro_f1": {
+        "difference": -0.0048,
+        "ci95": [
+          -0.0201,
+          0.0085
+        ]
+      },
+      "accuracy": {
+        "difference": 0.001,
+        "ci95": [
+          -0.0066,
+          0.0091
+        ]
+      }
+    },
+    "mlp_joint - independent_product": {
+      "macro_f1": {
+        "difference": -0.0534,
+        "ci95": [
+          -0.078,
+          -0.0308
+        ]
+      },
+      "accuracy": {
+        "difference": 0.0135,
+        "ci95": [
+          0.0009,
+          0.0258
+        ]
+      }
+    }
+  },
+  "settings": {
+    "lr_text_state": {
+      "setting": 0.1,
+      "epochs": null,
+      "cv_log_loss": 0.899
+    },
+    "lr_image_state": {
+      "setting": 0.1,
+      "epochs": null,
+      "cv_log_loss": 0.7735
+    },
+    "lr_joint_state": {
+      "setting": 0.1,
+      "epochs": null,
+      "cv_log_loss": 0.6732
+    },
+    "mlp_text_state": {
+      "setting": [
+        512,
+        0.7
+      ],
+      "epochs": 3,
+      "cv_log_loss": 0.8884
+    },
+    "mlp_image_state": {
+      "setting": [
+        128,
+        0.7
+      ],
+      "epochs": 4,
+      "cv_log_loss": 0.7608
+    },
+    "mlp_joint_state": {
+      "setting": [
+        128,
+        0.7
+      ],
+      "epochs": 5,
+      "cv_log_loss": 0.6704
+    },
+    "lr_text_text_info": {
+      "setting": 0.3,
+      "epochs": null,
+      "cv_log_loss": 0.3956
+    },
+    "lr_image_image_info": {
+      "setting": 0.3,
+      "epochs": null,
+      "cv_log_loss": 0.3036
+    }
+  }
+}

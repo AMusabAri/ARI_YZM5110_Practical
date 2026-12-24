@@ -1,0 +1,30 @@
+{
+  "cpu": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+  "threads": 4,
+  "torch": "2.16.0+cpu",
+  "sample": 200,
+  "model_load_seconds": 0.9,
+  "parameters_million": 151.3,
+  "embedding_dim": 512,
+  "single": {
+    "image": {
+      "median_ms": 131.7,
+      "p95_ms": 202.4
+    },
+    "text": {
+      "median_ms": 40.9,
+      "p95_ms": 66.7
+    },
+    "post": {
+      "median_ms": 173.2,
+      "p95_ms": 240.7
+    }
+  },
+  "batch_size": 16,
+  "batch_posts_per_second": 8.9,
+  "estimated_minutes_all_posts": 34.0,
+  "peak_ram_gb": 1.01,
+  "matched_similarity": 0.2865,
+  "mismatched_similarity": 0.1818,
+  "texts_over_77_tokens": 13
+}
