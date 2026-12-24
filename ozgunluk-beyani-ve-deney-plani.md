@@ -332,8 +332,51 @@ Ayrıca **geliştirme kümesinden** 100 uyuşmazlık örneği elle dört gruba a
 ### E8. Kaynak ölçümü
 i7-1165G7 işlemcide, tekli girdiyle: ortanca ve p95 gecikme, en yüksek RAM, eğitilen parametre sayısı, disk boyutu. CLIP ve sonraki katmanlar ayrı ölçülür. 20 ısınma ve 200 ölçüm çağrısı kullanılır.
 
+#### E8 sonuçları (i7-1165G7, GPU yok, tekli girdi, 200 ölçüm, iki tur)
+
+| Kurulum | Ortanca | p95 | En yüksek RAM | İşlemci süresi | Test hatası, %20 bütçe |
+|---|---:|---:|---:|---:|---:|
+| Yalnız metin | 40-41 ms | 49-53 ms | 0,60 GB | 0,15 s | %30,5 |
+| Yalnız görsel | 126-127 ms | 149-150 ms | 0,80 GB | 0,49 s | %25,6 |
+| **Tüm sistem (D5)** | **166-169 ms** | **197-204 ms** | **0,96 GB** | **0,65 s** | **%18,2** |
+
+- Sürenin yaklaşık %99'u CLIP ve görsel hazırlığıdır. Sınıflandırıcı 0,5 ms, devretme modülü 1,3 ms ekler.
+- Eğitilen parametre 5.140 (sınıflandırıcı 4.100, tekli başlıklar 1.026, devretme 14), dosya 23 KB. Donuk CLIP 151,3 milyon parametre, 577 MB.
+- Tek modaliteli hata, aynı ailedeki lojistik regresyonun en düşük güvene göre devretmesidir. RAM'e yaklaşık 0,40 GB Python ve kütüphane yükü dahildir.
+
 ### E9. Hata analizi
 Yüksek güvenle otomatik verilen 50 yanlış karar incelenir: metin içeren görsel, eski fotoğraf, ironi, reklam veya bağış çağrısı, çok kısa metin, etiket hatası. Özellikle **"hiçbiri" denilen ama en az bir kaynağı bilgilendirici olan** paylaşımlar ayrıca sayılır; kullanıcı için en maliyetli hata budur.
+
+#### E9 inceleme kuralı (test sonrası, keşifsel; örnekler görülmeden yazıldı)
+
+- **Seçim:** %20 bütçede otomatik kalan yanlış kararlardan D5 riski en düşük 50 test paylaşımı. Kontrol olarak aynı risk aralığından seed 13 ile 25 doğru karar eklenir; 75 paylaşım karıştırılır.
+- **Kör yargı:** Gerçek etiket, tahmin ve hangi grupta olduğu görülmeden metin ve görsele ayrı ayrı "afet yardımı için bilgilendirici mi?" kararı verilir. Ölçüt: hasar, yaralı veya kayıp, uyarı, ihtiyaç, yardım ve bağış, kurtarma ya da afetin durumu hakkında somut bilgi.
+- **İşaretler:** görsel çoğunlukla yazı/afiş/ekran görüntüsü/harita; reklam veya bağış çağrısı; siyaset, yorum veya ironi; bağlamı eksik kısa metin; genel ya da afetle ilgisi belirsiz fotoğraf; kararsız kalınan metin veya görsel.
+- **Karşılaştırma:** Yargı modelle aynıysa "etiket tartışmalı", gerçek etiketle aynıysa "model hatası", ikisi de değilse "belirsiz".
+- **Sınır:** İncelemeyi tek değerlendirici olarak bir yapay zekâ asistanı (Claude) yapar; insan etiketinin yerine geçmez ve öğrenci tarafından gözden geçirilmelidir.
+
+#### E9 sonuçları (test, %20 bütçe, 1.790 otomatik karar, 326 hata)
+
+- **"Yalnız görsel" neredeyse hiç tanınmıyor:** Otomatik verilen 76 örneğin %84,2'si yanlış; 55'ine "ikisi de" deniyor. Metin afetten söz edince model onu bilgilendirici sayıyor.
+- **En sık hatalar:** hiçbiri → yalnız metin 68, yalnız metin → ikisi de 61, yalnız görsel → ikisi de 55. Hataların %64'ünde metin kısmı, %46'sında görsel kısmı yanlış.
+- **Kaçırılan bilgi:** "Hiçbiri" denen 350 otomatik kararın 58'inde (%16,6) en az bir kaynak bilgilendirici.
+- **Etiketleyici güveni:** İki etiketi de tam güvenli paylaşımlarda hata %6,2, diğerlerinde %23,6. Bu fark hem etiket gürültüsünden hem örneklerin zorluğundan gelebilir.
+- **Afet:** En yüksek hata Irma'da (%24,5), en düşük Sri Lanka'da (%3,0). Metin uzunluğunun etkisi küçük (%17-19).
+
+**En güvenli 50 hatanın kör incelemesi** (model güveni 0,74-0,95):
+
+| Yargı | Sayı |
+|---|---:|
+| Modelle aynı: etiket tartışmalı | 35 |
+| Gerçek etiketle aynı: model hatası | 11 |
+| İkisi de değil: belirsiz | 4 |
+
+- 50 hatanın 44'ünde model "ikisi de" diyor; 27'sinde etiket "yalnız görsel".
+- 11 model hatasının 8'i aynı türden: görsel hasar gösteriyor, metin ise yorum, ekonomi veya anma içeriyor.
+- 25 doğru kontrolün 21'inde yargı etiketle aynı. 50 hatanın 18'inde değerlendirici kararsız kaldı.
+- 11 görsel harita, afiş veya ekran görüntüsü.
+
+Bu, en güvenli hataların bir bölümünün etiket sınırından geldiğini **düşündürür, kanıtlamaz**: tek değerlendirici bir yapay zekâdır ve modelle benzer eğilimler taşıyabilir. Test etiketleri değiştirilmedi, sonuçlar yeniden hesaplanmadı.
 
 ## 7. İstatistik protokolü
 
@@ -384,7 +427,7 @@ Bundan sonra model, özellik, ayar ve eşik değişmez.
 3. **E1 ve E2 (tamamlandı).** Birleşik MLP basit referansı geçmedi; temel model olarak sınıf ağırlıklı lojistik regresyon sabitlendi.
 4. **E3, geliştirme kümesinde (tamamlandı).** Ayarlar eğitim içinde seçildi; test açılmadan yeni ayar denenmez.
 5. **E4 ve E5 provası (tamamlandı).** Girdi güvenlik denetimi (E4b) denendi ve önceden yazılan kurala göre reddedildi; son sistem D5'tir. Kod ve kurallar `pre-test` etiketiyle donduruldu, test bir kez açıldı ve E1-E4 ölçüldü (Bölüm 7).
-6. **E6-E9**, demo ve rapor.
+6. **E8 ve E9 (tamamlandı).** Kalan: demo, tablo ve şekil betikleri, rapor PDF'i, herkese açık repo; zaman kalırsa E6 ve E7.
 
 **Zaman daralırsa kısaltılacaklar:** önce E7, sonra E6'nın elle inceleme kısmı (100 yerine 50), sonra E4'teki şiddet düzeyleri. E1, E2, E3, eksik/bozuk/çelişen girdi testlerinden en az birer koşul, E8 ve E9 hocanın zorunlu değerlendirmeleri olduğu için çıkarılmaz.
 

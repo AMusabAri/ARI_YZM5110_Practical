@@ -21,6 +21,12 @@ py -3.12 -m venv $HOME\venvs\yzm5110
 
 Yaklaşık 2,5 GB indirme gerekir. Betikler sırayla çalıştırılır.
 
+Kayıtlı sayıları birebir üretmek için önce iş parçacığı sayısını sabitleyin. Farklı değerde çözücü biraz farklı bir noktada durur; denememizde 2.237 test tahmininden 1'i değişti.
+
+```powershell
+$env:OPENBLAS_NUM_THREADS = "1"; $env:OMP_NUM_THREADS = "1"
+```
+
 ```powershell
 & $HOME\venvs\yzm5110\Scripts\python.exe scripts\01_prepare_data.py
 & $HOME\venvs\yzm5110\Scripts\python.exe scripts\02_download_assets.py
@@ -50,6 +56,8 @@ Test ölçümü `pre-test` git etiketinde bir kez yapılır. Betik, dosyalar eti
 & $HOME\venvs\yzm5110\Scripts\python.exe scripts\05_extract_features.py --split test
 & $HOME\venvs\yzm5110\Scripts\python.exe scripts\08_corrupt_features.py --split test
 & $HOME\venvs\yzm5110\Scripts\python.exe scripts\13_final_evaluation.py --split test
+& $HOME\venvs\yzm5110\Scripts\python.exe scripts\14_measure_resources.py
+& $HOME\venvs\yzm5110\Scripts\python.exe scripts\15_failure_analysis.py
 ```
 
 ## Veri lisansı
