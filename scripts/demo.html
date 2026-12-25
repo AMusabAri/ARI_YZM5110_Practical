@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Relation-aware deferral demo</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.4 Calibri,"Segoe UI",sans-serif;color:#191919;background:#EEF4F6}
+header{background:#0F3C48;color:#fff;padding:12px 28px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+h1{font:bold 22px Cambria,Georgia,serif;margin:0}header span{color:#B9DCE5;font-size:14px}
+main{display:grid;grid-template-columns:minmax(320px,5fr) minmax(420px,7fr);gap:18px;padding:18px 28px;max-width:1500px;margin:auto}
+section{background:#fff;border-radius:10px;padding:16px 20px}h2{font:bold 17px Cambria,Georgia,serif;color:#0F3C48;margin:0 0 8px}
+.examples{display:flex;gap:8px;margin-bottom:12px}button,select,.file{font:inherit;border:1px solid #9DB3BA;background:#fff;border-radius:7px;padding:7px 11px;cursor:pointer}
+.examples button{flex:1}button.on{background:#007C99;border-color:#007C99;color:#fff}
+button:focus-visible,select:focus-visible,textarea:focus-visible,.file:focus-within{outline:3px solid #8CC5D3}
+textarea{width:100%;height:76px;font:inherit;padding:8px 10px;border:1px solid #9DB3BA;border-radius:7px;resize:vertical}
+.frame{height:270px;background:#EEF4F6;border-radius:7px;display:flex;align-items:center;justify-content:center;overflow:hidden;color:#5F6B6F;margin:10px 0}.frame img{max-width:100%;max-height:100%}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row select{flex:1;min-width:210px}.file input{position:absolute;opacity:0;width:1px}
+#route{border-radius:9px;padding:12px 18px;color:#fff;background:#5F6B6F;display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+#route b{font-size:25px}#route.automatic{background:#007C99}#route.human{background:#B93A14}
+.bar{display:grid;grid-template-columns:150px 1fr 52px;gap:10px;align-items:center;margin:6px 0}.track{height:16px;background:#EEF4F6;border-radius:4px;position:relative}
+.fill{height:100%;border-radius:4px;background:#B4BFC3;transition:width .25s}.top .fill{background:#007C99}.top span{font-weight:bold}.bar span:last-child{text-align:right}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:14px}.risk .track{height:22px}.risk .fill{background:#E4572E}
+.limit{position:absolute;top:-5px;bottom:-5px;width:3px;background:#191919}.note{color:#5F6B6F;font-size:14px;margin:4px 0}
+#label{min-height:26px;font-weight:bold}#error{color:#B93A14;font-weight:bold}
+@media(max-width:820px){main{grid-template-columns:1fr;padding:12px}.two{grid-template-columns:1fr}header{display:block}}
+</style></head><body>
+<header><h1>Which posts should a human check?</h1><span>Relation-aware human deferral | YZM5110 | Abdullah Musab ARI</span></header>
+<main>
+<section><h2>Input</h2><div class="examples" id="examples"></div>
+<label class="note" for="text">Post text</label><textarea id="text"></textarea><p class="note" id="used"></p>
+<div class="frame" id="frame">No image</div>
+<div class="row"><label class="note" for="condition">Input quality</label><select id="condition">
+<option value="clean">Clean</option><option value="blur_1">Blur, light</option><option value="blur_2">Blur, medium</option><option value="blur_3">Blur, strongest</option>
+<option value="lowres_3">Very low resolution</option><option value="jpeg_3">Heavy JPEG compression</option>
+<option value="truncate_50">Half of the text</option><option value="truncate_25">Quarter of the text</option>
+<option value="no_image">Image missing</option><option value="no_text">Text missing</option></select>
+<label class="file">Own image<input type="file" id="file" accept="image/*"></label></div></section>
+<section><h2>Decision</h2><div id="route" aria-live="polite"><b>Loading</b><span></span></div>
+<div class="risk"><div class="bar"><span>Predicted error risk</span><div class="track"><div class="fill" id="risk"></div><div class="limit" id="limit"></div></div><span id="riskText"></span></div>
+<p class="note" id="limitText"></p></div>
+<div id="states"></div>
+<div class="two"><div><h2>What each source says alone</h2><div id="heads"></div></div>
+<div><h2>Relation between text and image</h2><div id="relation"></div></div></div>
+<div class="row" style="margin-top:14px"><button id="reveal">Show dataset label</button><span id="label"></span></div>
+<p id="error" role="alert"></p><p class="note" id="time"></p></section></main>
+<script>
+const $=id=>document.getElementById(id),pct=v=>Math.round(100*v)+"%",names={both:"Both useful",text_only:"Text only",image_only:"Image only",neither:"Neither useful",informative:"Useful",not_informative:"Not useful"};
+let examples=[],image=null,label=null,last=null,ticket=0,timer;
+const bar=(n,v,top)=>`<div class="bar ${top?"top":""}"><span>${n}</span><div class="track"><div class="fill" style="width:${100*v}%"></div></div><span>${pct(v)}</span></div>`;
+function frame(src){$("frame").replaceChildren();if(!src){$("frame").textContent="No image";return}const i=new Image();i.src=src;i.alt="Post image as the system sees it";$("frame").append(i)}
+async function run(){const mine=++ticket;$("error").textContent="";$("label").textContent="";
+ try{const a=await fetch("/predict",{method:"POST",body:JSON.stringify({text:$("text").value,image,condition:$("condition").value})}),d=await a.json();if(mine!==ticket)return;if(d.error)throw Error(d.error);last=d;show(d)}
+ catch(x){if(mine===ticket){$("route").className="";$("route").innerHTML="<b>No decision</b><span></span>";$("error").textContent=x.message}}}
+function show(d){const both=d.mode==="both";
+ $("route").className=d.route;$("route").innerHTML=`<b>${d.route==="human"?"Send to a human":"Decide automatically"}</b><span>${both?"Evidence state":"The "+d.mode+" is"}: <b>${names[d.state]}</b></span>`;
+ $("risk").style.width=100*d.risk+"%";$("limit").style.left=100*d.threshold+"%";$("riskText").textContent=pct(d.risk);
+ $("limitText").textContent=`Black line: ${pct(d.threshold)}. Posts above it go to a human (about 20% of clean development posts).`;
+ $("states").innerHTML="<h2>Evidence state</h2>"+(both?Object.entries(d.probabilities).map(([k,v])=>bar(names[k],v,k===d.state)).join(""):`<p class="note">One source is missing. The system falls back to the model for the ${d.mode} only.</p>`);
+ $("heads").innerHTML=["text","image"].map(k=>k in d.heads?bar(k==="text"?"Text is useful":"Image is useful",d.heads[k]):`<p class="note">${k==="text"?"Text":"Image"}: missing</p>`).join("");
+ $("relation").innerHTML=both?`<div class="bar"><span>Disagreement</span><div class="track"><div class="fill" style="width:${100*d.disagreement/Math.log(2)}%"></div></div><span>${(d.disagreement/Math.log(2)).toFixed(2)}</span></div><p class="note">CLIP similarity: ${d.similarity.toFixed(2)}</p>`:`<p class="note">Not available with one source.</p>`;
+ $("used").textContent=$("condition").value.startsWith("truncate")?`The system reads only: "${d.used_text}"`:"";
+ frame(d.shown_image);$("time").textContent=`Computed on this laptop in ${d.ms} ms.`}
+function pick(i){const x=examples[i];image=x.image;label=x.label;$("text").value=x.text;$("condition").value="clean";[...$("examples").children].forEach((b,j)=>b.classList.toggle("on",i===j));run()}
+function custom(){label=null;[...$("examples").children].forEach(b=>b.classList.remove("on"))}
+$("condition").onchange=run;$("text").oninput=()=>{custom();clearTimeout(timer);timer=setTimeout(run,450)};
+$("file").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{custom();image=r.result;run()};r.readAsDataURL(f);e.target.value=""};
+$("reveal").onclick=()=>{if(!label){$("label").textContent="Your own input has no dataset label.";return}
+ const part={text:["both","text_only"],image:["both","image_only"]}[last.mode],truth=part?(part.includes(label)?"informative":"not_informative"):label;
+ $("label").textContent=`Dataset label: ${names[truth]}. The system is ${truth===last.state?"correct":"wrong"}.`};
+fetch("/examples").then(r=>r.json()).then(d=>{examples=d;d.forEach((x,i)=>{const b=document.createElement("button");b.textContent=x.title;b.onclick=()=>pick(i);$("examples").append(b)});pick(0)});
+</script></body></html>

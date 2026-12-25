@@ -162,7 +162,7 @@ text(s, "Intel i7-1165G7, 200 measured posts, two runs. The chart shows the firs
 s = slide("What the evidence supports", "Two sources help. The deferral gain is small and my explanation for it did not hold. The next work is on damaged inputs and image-only posts. Thank you.", "Closing");
 [["Supported", ["Text and image together beat either one alone", "D5 beats the confidence-only module by 1.01 points at a 20% budget"]],
   ["Not supported", ["No added value shown for relation features beyond class probabilities", "No larger gain shown when labels disagree", "The system does not ask for help more often on damaged inputs"]],
-  ["Limits and next steps", ["Keep damaged images away from automatic decisions", "Improve image-only recognition", "Have a person check the 50 reviewed errors", "Not built yet: interactive demo and small runnable example"]]].forEach(([h, items], i) => {
+  ["Limits and next steps", ["Keep damaged images away from automatic decisions", "Improve image-only recognition", "Have a person check the 50 reviewed errors", "Not built yet: small example that runs without the dataset"]]].forEach(([h, items], i) => {
   const x = 0.6 + i * 4.1;
   card(s, x, 1.7, 3.85, 4.3, C.background1);
   text(s, h, x + 0.3, 1.9, 3.3, 0.5, { fontSize: 22, bold: true, color: i === 1 ? C.accent2 : C.accent1 });

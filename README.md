@@ -72,6 +72,16 @@ Test ölçümü `pre-test` git etiketinde bir kez yapılır. Betik, dosyalar eti
 & $HOME\venvs\yzm5110\Scripts\python.exe scripts\15_failure_analysis.py
 ```
 
+### Demo
+
+Bir metin ve görsel için kanıt durumunu, tahmini hata riskini ve yönlendirmeyi canlı gösterir. Görseli bozma, metni kısaltma, eksik girdi ve kendi görselini yükleme seçenekleri vardır. Veri kümesi, CLIP ve `14_measure_resources.py` ile kaydedilen model gerekir; internet gerekmez.
+
+```powershell
+& $HOME\venvs\yzm5110\Scripts\python.exe scripts\18_demo.py
+```
+
+Üç örnek (tipik, belirsiz, başarısız) geliştirme kümesinden elle seçildi; temsili değildir.
+
 ### Şekiller, rapor ve sunum
 
 Veri veya model gerekmez; kayıtlı sonuçlar yeterlidir. Rapor için Chrome veya Edge, sunum için Node.js gerekir.
